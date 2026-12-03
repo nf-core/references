@@ -28,7 +28,7 @@ The `methylseq` bundle covers nf-core/methylseq with `--aligner bismark`, `--ali
 
 Pass its `bismark_bowtie2_combined_index` (Bowtie 2) or `bismark_hisat2_combined_index` (HISAT2) to methylseq's `--bismark_index`: each is a full Bismark genome folder (FASTA, C→T and G→A indexes, and the combined index from `--combined_genome`). From methylseq 5.0.0, Bismark aligns with the combined index by default.
 
-Pass its `bwamem3meth_index` to methylseq's `--bwamem3_index`. The bwa-mem3 methylation (`--meth`) index can't be used for plain alignment, as it has no `.bwt.2bit.64`. For plain bwa-mem3 alignment, use the `bwamem2` index: bwa-mem3 reads it as is. For a human genome, `bwamem3meth` requests about 175 GB of memory, including when built as part of `all`.
+Pass its `bwamem3meth_index` to methylseq's `--bwamem3_index`. The bwa-mem3 methylation (`--meth`) index can't be used for plain alignment, as it has no `.bwt.2bit.64`. For plain bwa-mem3 alignment, use the `bwamem2` index: bwa-mem3 reads it as is.
 
 ```bash
 # Build all RNA-seq references
