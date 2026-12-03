@@ -1,23 +1,25 @@
-include { BOWTIE2_BUILD                                         } from '../../../modules/nf-core/bowtie2/build'
-include { BOWTIE_BUILD as BOWTIE1_BUILD                         } from '../../../modules/nf-core/bowtie/build'
-include { BWAMEM2_INDEX                                         } from '../../../modules/nf-core/bwamem2/index'
-include { BWAMEM3_INDEX as BWAMEM3METH_INDEX                    } from '../../../modules/nf-core/bwamem3/index'
-include { BWA_INDEX as BWAMEM1_INDEX                            } from '../../../modules/nf-core/bwa/index'
-include { DRAGMAP_HASHTABLE                                     } from '../../../modules/nf-core/dragmap/hashtable'
-include { GATK4_CREATESEQUENCEDICTIONARY                        } from '../../../modules/nf-core/gatk4/createsequencedictionary'
-include { GAWK as BUILD_INTERVALS                               } from '../../../modules/nf-core/gawk'
-include { GFFREAD                                               } from '../../../modules/nf-core/gffread'
-include { HISAT2_BUILD                                          } from '../../../modules/nf-core/hisat2/build'
-include { HISAT2_EXTRACTSPLICESITES                             } from '../../../modules/nf-core/hisat2/extractsplicesites'
-include { HTSLIB_BGZIPTABIX                                     } from '../../../modules/nf-core/htslib/bgziptabix'
-include { KALLISTO_INDEX                                        } from '../../../modules/nf-core/kallisto/index'
-include { MSISENSORPRO_SCAN                                     } from '../../../modules/nf-core/msisensorpro/scan'
-include { RSEM_PREPAREREFERENCE as MAKE_TRANSCRIPTS_FASTA       } from '../../../modules/nf-core/rsem/preparereference'
-include { RSEM_PREPAREREFERENCE as RSEM_PREPAREREFERENCE_GENOME } from '../../../modules/nf-core/rsem/preparereference'
-include { SALMON_INDEX                                          } from '../../../modules/nf-core/salmon/index'
-include { SAMTOOLS_FAIDX                                        } from '../../../modules/nf-core/samtools/faidx'
-include { SNAPALIGNER_INDEX                                     } from '../../../modules/nf-core/snapaligner/index'
-include { STAR_GENOMEGENERATE                                   } from '../../../modules/nf-core/star/genomegenerate'
+include { BISMARK_GENOMEPREPARATION as BISMARK_COMBINED_INDEX        } from '../../../modules/nf-core/bismark/genomepreparation'
+include { BISMARK_GENOMEPREPARATION as BISMARK_HISAT2_COMBINED_INDEX } from '../../../modules/nf-core/bismark/genomepreparation'
+include { BOWTIE2_BUILD                                              } from '../../../modules/nf-core/bowtie2/build'
+include { BOWTIE_BUILD as BOWTIE1_BUILD                              } from '../../../modules/nf-core/bowtie/build'
+include { BWAMEM2_INDEX                                              } from '../../../modules/nf-core/bwamem2/index'
+include { BWAMEM3_INDEX as BWAMEM3METH_INDEX                         } from '../../../modules/nf-core/bwamem3/index'
+include { BWA_INDEX as BWAMEM1_INDEX                                 } from '../../../modules/nf-core/bwa/index'
+include { DRAGMAP_HASHTABLE                                          } from '../../../modules/nf-core/dragmap/hashtable'
+include { GATK4_CREATESEQUENCEDICTIONARY                             } from '../../../modules/nf-core/gatk4/createsequencedictionary'
+include { GAWK as BUILD_INTERVALS                                    } from '../../../modules/nf-core/gawk'
+include { GFFREAD                                                    } from '../../../modules/nf-core/gffread'
+include { HISAT2_BUILD                                               } from '../../../modules/nf-core/hisat2/build'
+include { HISAT2_EXTRACTSPLICESITES                                  } from '../../../modules/nf-core/hisat2/extractsplicesites'
+include { HTSLIB_BGZIPTABIX                                          } from '../../../modules/nf-core/htslib/bgziptabix'
+include { KALLISTO_INDEX                                             } from '../../../modules/nf-core/kallisto/index'
+include { MSISENSORPRO_SCAN                                          } from '../../../modules/nf-core/msisensorpro/scan'
+include { RSEM_PREPAREREFERENCE as MAKE_TRANSCRIPTS_FASTA            } from '../../../modules/nf-core/rsem/preparereference'
+include { RSEM_PREPAREREFERENCE as RSEM_PREPAREREFERENCE_GENOME      } from '../../../modules/nf-core/rsem/preparereference'
+include { SALMON_INDEX                                               } from '../../../modules/nf-core/salmon/index'
+include { SAMTOOLS_FAIDX                                             } from '../../../modules/nf-core/samtools/faidx'
+include { SNAPALIGNER_INDEX                                          } from '../../../modules/nf-core/snapaligner/index'
+include { STAR_GENOMEGENERATE                                        } from '../../../modules/nf-core/star/genomegenerate'
 
 workflow PREPARE_GENOME {
     take:
@@ -51,6 +53,22 @@ workflow PREPARE_GENOME {
     ch_bwamem3meth_index = BWAMEM3METH_INDEX(fasta.filter { meta, _fasta -> 'bwamem3meth' in tools && meta.run_bwamem3meth }).index.map { meta, index ->
         if (!files("${index}/*.meth.bwt.2bit.64")) {
             error("BWAMEM3METH_INDEX output for ${meta.id} has no *.meth.bwt.2bit.64: check that ext.args for BWAMEM3METH_INDEX includes --meth")
+        }
+        [meta, index]
+    }
+
+    // Full Bismark genome folders (FASTA + CT/GA + combined indexes): Bismark needs all of them to align with --combined_index.
+    // `--combined_genome` comes from ext.args in conf/modules.config: a user ext.args override could drop it, so check the output.
+    ch_bismark_combined_index = BISMARK_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_combined' in tools && meta.run_bismark_combined }).index.map { meta, index ->
+        if (!files("${index}/Bisulfite_Genome/Combined/BS_combined.*")) {
+            error("BISMARK_COMBINED_INDEX output for ${meta.id} has no Bisulfite_Genome/Combined/: check that ext.args for BISMARK_COMBINED_INDEX includes --combined_genome")
+        }
+        [meta, index]
+    }
+
+    ch_bismark_hisat2_combined_index = BISMARK_HISAT2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_hisat2_combined' in tools && meta.run_bismark_hisat2_combined }).index.map { meta, index ->
+        if (!files("${index}/Bisulfite_Genome/Combined/BS_combined.*")) {
+            error("BISMARK_HISAT2_COMBINED_INDEX output for ${meta.id} has no Bisulfite_Genome/Combined/: check that ext.args for BISMARK_HISAT2_COMBINED_INDEX includes --combined_genome")
         }
         [meta, index]
     }
@@ -105,28 +123,30 @@ workflow PREPARE_GENOME {
     ch_snapaligner_index = SNAPALIGNER_INDEX(fasta_for_snapaligner.filter { meta, _fasta, _altcontigfile, _nonaltcontigfile, _altliftoverfile -> 'snapaligner' in tools && meta.run_snapaligner })
 
     emit:
-    bowtie1_index     = ch_bowtie1_build.index // channel: [meta, BowtieIndex/]
-    bowtie2_index     = ch_bowtie2_build.index // channel: [meta, Bowtie2Index/]
-    bwamem1_index     = ch_bwamem1_index.index // channel: [meta, BWAmemIndex/]
-    bwamem2_index     = ch_bwamem2_index.index // channel: [meta, BWAmem2memIndex/]
-    bwamem3meth_index = ch_bwamem3meth_index // channel: [meta, bwamem3/] (--meth)
-    dragmap_hashmap   = ch_dragmap_hashtable.hashmap // channel: [meta, DragmapHashtable/]
-    fasta_dict        = ch_gatk4_dict.dict // channel: [meta, *.fa(sta).dict]
+    bismark_combined_index        = ch_bismark_combined_index // channel: [meta, BismarkIndex/] (Bowtie 2, --combined_genome)
+    bismark_hisat2_combined_index = ch_bismark_hisat2_combined_index // channel: [meta, BismarkIndex/] (HISAT2, --combined_genome)
+    bowtie1_index                 = ch_bowtie1_build.index // channel: [meta, BowtieIndex/]
+    bowtie2_index                 = ch_bowtie2_build.index // channel: [meta, Bowtie2Index/]
+    bwamem1_index                 = ch_bwamem1_index.index // channel: [meta, BWAmemIndex/]
+    bwamem2_index                 = ch_bwamem2_index.index // channel: [meta, BWAmem2memIndex/]
+    bwamem3meth_index             = ch_bwamem3meth_index // channel: [meta, bwamem3/] (--meth)
+    dragmap_hashmap               = ch_dragmap_hashtable.hashmap // channel: [meta, DragmapHashtable/]
+    fasta_dict                    = ch_gatk4_dict.dict // channel: [meta, *.fa(sta).dict]
     fasta_fai // channel: [meta, *.fa(sta).fai]
-    fasta_sizes       = ch_samtools_faidx.sizes // channel: [meta, *.fa(sta).sizes]
+    fasta_sizes                   = ch_samtools_faidx.sizes // channel: [meta, *.fa(sta).sizes]
     gtf // channel: [meta, gtf]
-    hisat2_index      = ch_hisat2_build.index // channel: [meta, Hisat2Index/]
-    intervals_bed     = ch_build_intervals.output // channel: [meta, *.bed]
-    kallisto_index    = ch_kallisto_index.index // channel: [meta, KallistoIndex]
-    msisensorpro_list = ch_msisensorpro_scan.list // channel: [meta, *.list]
-    rsem_index        = ch_rsem_preparereference_genome.index // channel: [meta, RSEMIndex/]
-    salmon_index      = ch_salmon_index.index // channel: [meta, SalmonIndex/]
-    snapaligner_index = ch_snapaligner_index.index // channel: [meta, snap/]
+    hisat2_index                  = ch_hisat2_build.index // channel: [meta, Hisat2Index/]
+    intervals_bed                 = ch_build_intervals.output // channel: [meta, *.bed]
+    kallisto_index                = ch_kallisto_index.index // channel: [meta, KallistoIndex]
+    msisensorpro_list             = ch_msisensorpro_scan.list // channel: [meta, *.list]
+    rsem_index                    = ch_rsem_preparereference_genome.index // channel: [meta, RSEMIndex/]
+    salmon_index                  = ch_salmon_index.index // channel: [meta, SalmonIndex/]
+    snapaligner_index             = ch_snapaligner_index.index // channel: [meta, snap/]
     splice_sites // channel: [meta, *.splice_sites.txt]
-    star_index        = ch_star_genomegenerate.index // channel: [meta, STARIndex/]
+    star_index                    = ch_star_genomegenerate.index // channel: [meta, STARIndex/]
     transcript_fasta // channel: [meta, *.transcripts.fasta]
-    vcf_gz            = ch_bgziptabix.output.map { meta, out -> [meta, out] } // channel: [meta, *.vcf.gz]
-    vcf_tbi           = ch_bgziptabix.index.map { meta, idx -> [meta, idx] } // channel: [meta, *.vcf.gz.tbi]
+    vcf_gz                        = ch_bgziptabix.output.map { meta, out -> [meta, out] } // channel: [meta, *.vcf.gz]
+    vcf_tbi                       = ch_bgziptabix.index.map { meta, idx -> [meta, idx] } // channel: [meta, *.vcf.gz.tbi]
 }
 
 /*

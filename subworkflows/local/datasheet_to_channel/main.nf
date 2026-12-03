@@ -37,7 +37,9 @@ workflow DATASHEET_TO_CHANNEL {
     fasta = datasheet
         .filter { meta, _readme -> meta.fasta }
         .map { meta, _readme ->
-            def meta_extra = record(run_bowtie1: meta.bowtie1_index ? false : true)
+            def meta_extra = record(run_bismark_combined: meta.bismark_combined_index ? false : true)
+            meta_extra += record(run_bismark_hisat2_combined: meta.bismark_hisat2_combined_index ? false : true)
+            meta_extra += record(run_bowtie1: meta.bowtie1_index ? false : true)
             meta_extra += record(run_bowtie2: meta.bowtie2_index ? false : true)
             meta_extra += record(run_bwamem1: meta.bwamem1_index ? false : true)
             meta_extra += record(run_bwamem2: meta.bwamem2_index ? false : true)
