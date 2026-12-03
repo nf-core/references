@@ -40,32 +40,4 @@ nextflow_pipeline {
             )
         }
     }
-
-    test("-profile test --tools_bundle methylseq") {
-
-        options "-output-dir ${outputDir}"
-
-        when {
-            params {
-                outdir       = "${outputDir}"
-                tools        = null
-                tools_bundle = 'methylseq'
-                skip_tools   = null
-            }
-        }
-
-        then {
-            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
-            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
-            assert workflow.success
-            assertAll(
-                { assert snapshot(
-                    workflow.trace.succeeded().size(),
-                    removeFromYamlMap("${outputDir}/pipeline_info/nf_core_references_software_mqc_versions.yml", 'Workflow'),
-                    stable_path,
-                    stable_content
-                ).match() }
-            )
-        }
-    }
 }

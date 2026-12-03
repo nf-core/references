@@ -12,6 +12,10 @@
 
 - [BGZip](https://github.com/madler/pigz)
 
+- [Bismark](https://pubmed.ncbi.nlm.nih.gov/21493656/)
+
+  > Krueger F, Andrews SR. Bismark: a flexible aligner and methylation caller for Bisulfite-Seq applications. Bioinformatics. 2011 Jun 1;27(11):1571-2. doi: 10.1093/bioinformatics/btr167. PubMed PMID: 21493656.
+
 - [Bowtie1](http://genomebiology.com/2009/10/3/R25)
 
   > Langmead B, Trapnell C, Pop M, Salzberg SL. Ultrafast and memory-efficient alignment of short DNA sequences to the human genome. Genome Biol. 2009;10(3):R25. doi: 10.1186/gb-2009-10-3-r25. PubMed PMID: 19276390; PubMed Central PMCID: PMC2675753.

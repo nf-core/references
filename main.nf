@@ -136,34 +136,36 @@ workflow NFCORE_REFERENCES {
     )
 
     emit:
-    ascat_alleles     = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_alleles' }
-    ascat_loci        = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_loci' }
-    ascat_loci_gc     = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_loci_gc' }
-    ascat_loci_rt     = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_loci_rt' }
-    bowtie1_index     = ch_references.bowtie1_index
-    bowtie2_index     = ch_references.bowtie2_index
-    bwamem1_index     = ch_references.bwamem1_index
-    bwamem2_index     = ch_references.bwamem2_index
-    bwamem3meth_index = ch_references.bwamem3meth_index
-    chr_dir           = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'chr_dir' }
-    dragmap_hashmap   = ch_references.dragmap_hashmap
-    fasta             = extracted_fasta.mix(ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
-    fasta_dict        = ch_references.fasta_dict
-    fasta_fai         = ch_references.fasta_fai
-    fasta_sizes       = ch_references.fasta_sizes
-    gff               = extracted_gff.mix(ch_ncbidatasetscli_datasets.gff.map { meta, file -> [meta + record(reference: 'gff', file: 'gff'), file] })
-    gtf               = ch_references.gtf
-    hisat2_index      = ch_references.hisat2_index
-    intervals_bed     = ch_references.intervals_bed
-    kallisto_index    = ch_references.kallisto_index
-    msisensorpro_list = ch_references.msisensorpro_list
-    rsem_index        = ch_references.rsem_index
-    salmon_index      = ch_references.salmon_index
-    snapaligner_index = ch_references.snapaligner_index
-    splice_sites      = ch_references.splice_sites
-    star_index        = ch_references.star_index
-    transcript_fasta  = ch_references.transcript_fasta
-    vcf_tbi           = ch_references.vcf_tbi
+    ascat_alleles                  = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_alleles' }
+    ascat_loci                     = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_loci' }
+    ascat_loci_gc                  = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_loci_gc' }
+    ascat_loci_rt                  = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'ascat_loci_rt' }
+    bismark_bowtie2_combined_index = ch_references.bismark_bowtie2_combined_index
+    bismark_hisat2_combined_index  = ch_references.bismark_hisat2_combined_index
+    bowtie1_index                  = ch_references.bowtie1_index
+    bowtie2_index                  = ch_references.bowtie2_index
+    bwamem1_index                  = ch_references.bwamem1_index
+    bwamem2_index                  = ch_references.bwamem2_index
+    bwamem3meth_index              = ch_references.bwamem3meth_index
+    chr_dir                        = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'chr_dir' }
+    dragmap_hashmap                = ch_references.dragmap_hashmap
+    fasta                          = extracted_fasta.mix(ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
+    fasta_dict                     = ch_references.fasta_dict
+    fasta_fai                      = ch_references.fasta_fai
+    fasta_sizes                    = ch_references.fasta_sizes
+    gff                            = extracted_gff.mix(ch_ncbidatasetscli_datasets.gff.map { meta, file -> [meta + record(reference: 'gff', file: 'gff'), file] })
+    gtf                            = ch_references.gtf
+    hisat2_index                   = ch_references.hisat2_index
+    intervals_bed                  = ch_references.intervals_bed
+    kallisto_index                 = ch_references.kallisto_index
+    msisensorpro_list              = ch_references.msisensorpro_list
+    rsem_index                     = ch_references.rsem_index
+    salmon_index                   = ch_references.salmon_index
+    snapaligner_index              = ch_references.snapaligner_index
+    splice_sites                   = ch_references.splice_sites
+    star_index                     = ch_references.star_index
+    transcript_fasta               = ch_references.transcript_fasta
+    vcf_tbi                        = ch_references.vcf_tbi
 }
 
 /*
@@ -356,36 +358,38 @@ workflow {
     )
 
     publish:
-    multiqc           = ch_multiqc.data.mix(ch_multiqc.plots, ch_multiqc.report)
-    versions          = ch_collected_files.filter { file -> file.name.contains('versions') }
-    ascat_alleles     = ch_nfcore_references.ascat_alleles
-    ascat_loci        = ch_nfcore_references.ascat_loci
-    ascat_loci_gc     = ch_nfcore_references.ascat_loci_gc
-    ascat_loci_rt     = ch_nfcore_references.ascat_loci_rt
-    bowtie1_index     = ch_nfcore_references.bowtie1_index
-    bowtie2_index     = ch_nfcore_references.bowtie2_index
-    bwamem1_index     = ch_nfcore_references.bwamem1_index
-    bwamem2_index     = ch_nfcore_references.bwamem2_index
-    bwamem3meth_index = ch_nfcore_references.bwamem3meth_index
-    chr_dir           = ch_nfcore_references.chr_dir
-    dragmap_hashmap   = ch_nfcore_references.dragmap_hashmap
-    fasta             = ch_nfcore_references.fasta
-    fasta_dict        = ch_nfcore_references.fasta_dict
-    fasta_fai         = ch_nfcore_references.fasta_fai
-    fasta_sizes       = ch_nfcore_references.fasta_sizes
-    gff               = ch_nfcore_references.gff
-    gtf               = ch_nfcore_references.gtf
-    hisat2_index      = ch_nfcore_references.hisat2_index
-    intervals_bed     = ch_nfcore_references.intervals_bed
-    kallisto_index    = ch_nfcore_references.kallisto_index
-    msisensorpro_list = ch_nfcore_references.msisensorpro_list
-    rsem_index        = ch_nfcore_references.rsem_index
-    salmon_index      = ch_nfcore_references.salmon_index
-    snapaligner_index = ch_nfcore_references.snapaligner_index
-    splice_sites      = ch_nfcore_references.splice_sites
-    star_index        = ch_nfcore_references.star_index
-    transcript_fasta  = ch_nfcore_references.transcript_fasta
-    vcf_tbi           = ch_nfcore_references.vcf_tbi
+    multiqc                        = ch_multiqc.data.mix(ch_multiqc.plots, ch_multiqc.report)
+    versions                       = ch_collected_files.filter { file -> file.name.contains('versions') }
+    ascat_alleles                  = ch_nfcore_references.ascat_alleles
+    ascat_loci                     = ch_nfcore_references.ascat_loci
+    ascat_loci_gc                  = ch_nfcore_references.ascat_loci_gc
+    ascat_loci_rt                  = ch_nfcore_references.ascat_loci_rt
+    bismark_bowtie2_combined_index = ch_nfcore_references.bismark_bowtie2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }
+    bismark_hisat2_combined_index  = ch_nfcore_references.bismark_hisat2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }
+    bowtie1_index                  = ch_nfcore_references.bowtie1_index
+    bowtie2_index                  = ch_nfcore_references.bowtie2_index
+    bwamem1_index                  = ch_nfcore_references.bwamem1_index
+    bwamem2_index                  = ch_nfcore_references.bwamem2_index
+    bwamem3meth_index              = ch_nfcore_references.bwamem3meth_index
+    chr_dir                        = ch_nfcore_references.chr_dir
+    dragmap_hashmap                = ch_nfcore_references.dragmap_hashmap
+    fasta                          = ch_nfcore_references.fasta
+    fasta_dict                     = ch_nfcore_references.fasta_dict
+    fasta_fai                      = ch_nfcore_references.fasta_fai
+    fasta_sizes                    = ch_nfcore_references.fasta_sizes
+    gff                            = ch_nfcore_references.gff
+    gtf                            = ch_nfcore_references.gtf
+    hisat2_index                   = ch_nfcore_references.hisat2_index
+    intervals_bed                  = ch_nfcore_references.intervals_bed
+    kallisto_index                 = ch_nfcore_references.kallisto_index
+    msisensorpro_list              = ch_nfcore_references.msisensorpro_list
+    rsem_index                     = ch_nfcore_references.rsem_index
+    salmon_index                   = ch_nfcore_references.salmon_index
+    snapaligner_index              = ch_nfcore_references.snapaligner_index
+    splice_sites                   = ch_nfcore_references.splice_sites
+    star_index                     = ch_nfcore_references.star_index
+    transcript_fasta               = ch_nfcore_references.transcript_fasta
+    vcf_tbi                        = ch_nfcore_references.vcf_tbi
 }
 
 output {
@@ -413,6 +417,16 @@ output {
     ascat_loci_rt {
         path { meta, file ->
             file >> "${meta.species}/${meta.reference_source}/${meta.genome}/ascat/"
+        }
+    }
+    bismark_bowtie2_combined_index {
+        path { meta, file, relative_path ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Bowtie2/${relative_path}"
+        }
+    }
+    bismark_hisat2_combined_index {
+        path { meta, file, relative_path ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Hisat2/${relative_path}"
         }
     }
     bowtie1_index {
@@ -575,6 +589,11 @@ def paramsSummaryMultiqc(summary_params) {
     yaml_file_text += "${summary_section}"
 
     return yaml_file_text
+}
+
+// Every file of a Bismark genome folder, with its path in the folder, except the genome_mfa.* intermediates that alignment never reads
+def bismarkIndexFiles(meta, index) {
+    return files("${index}/**").findAll { file -> !file.name.startsWith('genome_mfa.') }.collect { file -> [meta, file, index.relativize(file)] }
 }
 
 // Helper function to check if a reference needs to be extracted

@@ -244,6 +244,8 @@ def defineToolsList(input_tools_bundle, input_tools, input_skip) {
     // tool bundles
     def bundles = [
         'all': [
+            'bismark_bowtie2_combined',
+            'bismark_hisat2_combined',
             'bowtie1',
             'bowtie2',
             'bwamem1',
@@ -267,6 +269,8 @@ def defineToolsList(input_tools_bundle, input_tools, input_skip) {
             'tabix',
         ],
         'methylseq': [
+            'bismark_bowtie2_combined',
+            'bismark_hisat2_combined',
             'bwamem1',
             'bwamem3meth',
             'faidx',

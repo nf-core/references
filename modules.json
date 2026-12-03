@@ -5,6 +5,11 @@
         "https://github.com/nf-core/modules.git": {
             "modules": {
                 "nf-core": {
+                    "bismark/genomepreparation": {
+                        "branch": "master",
+                        "git_sha": "f36eeb71a1154bc224724ff1bed0481bba88ef51",
+                        "installed_by": ["modules"]
+                    },
                     "bowtie/build": {
                         "branch": "master",
                         "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",

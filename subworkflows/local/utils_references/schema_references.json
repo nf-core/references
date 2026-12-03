@@ -69,6 +69,20 @@
                 "pattern": "^\\S+$",
                 "errorMessage": "BED12 file must be a path that does not contain spaces"
             },
+            "bismark_bowtie2_combined_index": {
+                "meta": ["bismark_bowtie2_combined_index"],
+                "type": "string",
+                "pattern": "^\\S+(\\.tar\\.gz)?$",
+                "exists": true,
+                "errorMessage": "Bismark combined (Bowtie 2) index must be an existing directory or an existing file ending in '.tar.gz' and cannot contain spaces"
+            },
+            "bismark_hisat2_combined_index": {
+                "meta": ["bismark_hisat2_combined_index"],
+                "type": "string",
+                "pattern": "^\\S+(\\.tar\\.gz)?$",
+                "exists": true,
+                "errorMessage": "Bismark combined (HISAT2) index must be an existing directory or an existing file ending in '.tar.gz' and cannot contain spaces"
+            },
             "bowtie1_index": {
                 "meta": ["bowtie1_index"],
                 "type": "string",
