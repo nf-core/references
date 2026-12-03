@@ -40,6 +40,10 @@ workflow PREPARE_GENOME {
     run_sizes = 'sizes' in tools
 
     // Aligner indexes
+    ch_bismark_bowtie2_combined_index = BISMARK_BOWTIE2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_bowtie2_combined' in tools && meta.run_bismark_bowtie2_combined })
+
+    ch_bismark_hisat2_combined_index = BISMARK_HISAT2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_hisat2_combined' in tools && meta.run_bismark_hisat2_combined })
+
     ch_bowtie1_build = BOWTIE1_BUILD(fasta.filter { meta, _fasta -> 'bowtie1' in tools && meta.run_bowtie1 })
 
     ch_bowtie2_build = BOWTIE2_BUILD(fasta.filter { meta, _fasta -> 'bowtie2' in tools && meta.run_bowtie2 })
@@ -56,10 +60,6 @@ workflow PREPARE_GENOME {
         }
         [meta, index]
     }
-
-    ch_bismark_bowtie2_combined_index = BISMARK_BOWTIE2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_bowtie2_combined' in tools && meta.run_bismark_bowtie2_combined })
-
-    ch_bismark_hisat2_combined_index = BISMARK_HISAT2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_hisat2_combined' in tools && meta.run_bismark_hisat2_combined })
 
     ch_dragmap_hashtable = DRAGMAP_HASHTABLE(fasta.filter { meta, _fasta -> 'dragmap' in tools && meta.run_dragmap })
 
