@@ -1,9 +1,9 @@
 {
-    "-profile test --tools bismark_combined,bismark_hisat2_combined": {
+    "-profile test --tools bismark_bowtie2_combined,bismark_hisat2_combined": {
         "content": [
             6,
             {
-                "BISMARK_COMBINED_INDEX": {
+                "BISMARK_BOWTIE2_COMBINED_INDEX": {
                     "bismark": "3.6.0"
                 },
                 "BISMARK_HISAT2_COMBINED_INDEX": {
@@ -144,7 +144,7 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-03T13:55:44.454849595",
+        "timestamp": "2026-12-03T14:26:20.257567882",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

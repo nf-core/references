@@ -69,8 +69,8 @@
                 "pattern": "^\\S+$",
                 "errorMessage": "BED12 file must be a path that does not contain spaces"
             },
-            "bismark_combined_index": {
-                "meta": ["bismark_combined_index"],
+            "bismark_bowtie2_combined_index": {
+                "meta": ["bismark_bowtie2_combined_index"],
                 "type": "string",
                 "pattern": "^\\S+(\\.tar\\.gz)?$",
                 "exists": true,

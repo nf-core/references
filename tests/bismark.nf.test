@@ -4,14 +4,14 @@ nextflow_pipeline {
     script "../main.nf"
     tag "pipeline"
 
-    test("-profile test --tools bismark_combined,bismark_hisat2_combined") {
+    test("-profile test --tools bismark_bowtie2_combined,bismark_hisat2_combined") {
 
         options "-output-dir ${outputDir}"
 
         when {
             params {
                 outdir       = "${outputDir}"
-                tools        = 'bismark_combined,bismark_hisat2_combined'
+                tools        = 'bismark_bowtie2_combined,bismark_hisat2_combined'
                 tools_bundle = null
                 skip_tools   = null
             }
