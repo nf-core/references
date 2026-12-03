@@ -26,7 +26,7 @@ Select a predefined bundle of tools. Available bundles:
 
 The `methylseq` bundle covers nf-core/methylseq with `--aligner bismark`, `--aligner bismark_hisat`, `--aligner bwamem3` (and `--aligner bwamem` for TAPS): it doesn't build bwa-meth indexes.
 
-Pass its `bismark_bowtie2_combined_index` (Bowtie 2) or `bismark_hisat2_combined_index` (HISAT2) to methylseq's `--bismark_index`: each is a full Bismark genome folder (FASTA, C→T and G→A indexes, and the combined index from `--combined_genome`), so methylseq aligns with the combined index. For a human genome, each build uses about 29 GB of memory at peak; the task requests 72 GB (`process_high`).
+Pass its `bismark_bowtie2_combined_index` (Bowtie 2) or `bismark_hisat2_combined_index` (HISAT2) to methylseq's `--bismark_index`: each is a full Bismark genome folder (FASTA, C→T and G→A indexes, and the combined index from `--combined_genome`). From methylseq 5.0.0, Bismark aligns with the combined index by default.
 
 Pass its `bwamem3meth_index` to methylseq's `--bwamem3_index`. The bwa-mem3 methylation (`--meth`) index can't be used for plain alignment, as it has no `.bwt.2bit.64`. For plain bwa-mem3 alignment, use the `bwamem2` index: bwa-mem3 reads it as is. For a human genome, `bwamem3meth` requests about 175 GB of memory, including when built as part of `all`.
 
