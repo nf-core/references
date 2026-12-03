@@ -57,21 +57,9 @@ workflow PREPARE_GENOME {
         [meta, index]
     }
 
-    // Full Bismark genome folders (FASTA + CT/GA + combined indexes): Bismark needs all of them to align with --combined_index.
-    // `--combined_genome` comes from ext.args in conf/modules.config: a user ext.args override could drop it, so check the output.
-    ch_bismark_combined_index = BISMARK_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_combined' in tools && meta.run_bismark_combined }).index.map { meta, index ->
-        if (!files("${index}/Bisulfite_Genome/Combined/BS_combined.*")) {
-            error("BISMARK_COMBINED_INDEX output for ${meta.id} has no Bisulfite_Genome/Combined/: check that ext.args for BISMARK_COMBINED_INDEX includes --combined_genome")
-        }
-        [meta, index]
-    }
+    ch_bismark_combined_index = BISMARK_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_combined' in tools && meta.run_bismark_combined })
 
-    ch_bismark_hisat2_combined_index = BISMARK_HISAT2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_hisat2_combined' in tools && meta.run_bismark_hisat2_combined }).index.map { meta, index ->
-        if (!files("${index}/Bisulfite_Genome/Combined/BS_combined.*")) {
-            error("BISMARK_HISAT2_COMBINED_INDEX output for ${meta.id} has no Bisulfite_Genome/Combined/: check that ext.args for BISMARK_HISAT2_COMBINED_INDEX includes --combined_genome")
-        }
-        [meta, index]
-    }
+    ch_bismark_hisat2_combined_index = BISMARK_HISAT2_COMBINED_INDEX(fasta.filter { meta, _fasta -> 'bismark_hisat2_combined' in tools && meta.run_bismark_hisat2_combined })
 
     ch_dragmap_hashtable = DRAGMAP_HASHTABLE(fasta.filter { meta, _fasta -> 'dragmap' in tools && meta.run_dragmap })
 
@@ -123,8 +111,8 @@ workflow PREPARE_GENOME {
     ch_snapaligner_index = SNAPALIGNER_INDEX(fasta_for_snapaligner.filter { meta, _fasta, _altcontigfile, _nonaltcontigfile, _altliftoverfile -> 'snapaligner' in tools && meta.run_snapaligner })
 
     emit:
-    bismark_combined_index        = ch_bismark_combined_index // channel: [meta, BismarkIndex/] (Bowtie 2, --combined_genome)
-    bismark_hisat2_combined_index = ch_bismark_hisat2_combined_index // channel: [meta, BismarkIndex/] (HISAT2, --combined_genome)
+    bismark_combined_index        = ch_bismark_combined_index.index // channel: [meta, BismarkIndex/] (Bowtie 2, --combined_genome)
+    bismark_hisat2_combined_index = ch_bismark_hisat2_combined_index.index // channel: [meta, BismarkIndex/] (HISAT2, --combined_genome)
     bowtie1_index                 = ch_bowtie1_build.index // channel: [meta, BowtieIndex/]
     bowtie2_index                 = ch_bowtie2_build.index // channel: [meta, Bowtie2Index/]
     bwamem1_index                 = ch_bwamem1_index.index // channel: [meta, BWAmemIndex/]
