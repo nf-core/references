@@ -364,8 +364,8 @@ workflow {
     ascat_loci                     = ch_nfcore_references.ascat_loci
     ascat_loci_gc                  = ch_nfcore_references.ascat_loci_gc
     ascat_loci_rt                  = ch_nfcore_references.ascat_loci_rt
-    bismark_bowtie2_combined_index = ch_nfcore_references.bismark_bowtie2_combined_index
-    bismark_hisat2_combined_index  = ch_nfcore_references.bismark_hisat2_combined_index
+    bismark_bowtie2_combined_index = ch_nfcore_references.bismark_bowtie2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }
+    bismark_hisat2_combined_index  = ch_nfcore_references.bismark_hisat2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }
     bowtie1_index                  = ch_nfcore_references.bowtie1_index
     bowtie2_index                  = ch_nfcore_references.bowtie2_index
     bwamem1_index                  = ch_nfcore_references.bwamem1_index
@@ -420,13 +420,13 @@ output {
         }
     }
     bismark_bowtie2_combined_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Bowtie2"
+        path { meta, file, relative_path ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Bowtie2/${relative_path}"
         }
     }
     bismark_hisat2_combined_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Hisat2"
+        path { meta, file, relative_path ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Hisat2/${relative_path}"
         }
     }
     bowtie1_index {
@@ -589,6 +589,11 @@ def paramsSummaryMultiqc(summary_params) {
     yaml_file_text += "${summary_section}"
 
     return yaml_file_text
+}
+
+// Every file of a Bismark genome folder, with its path in the folder, except the genome_mfa.* intermediates that alignment never reads
+def bismarkIndexFiles(meta, index) {
+    return files("${index}/**").findAll { file -> !file.name.startsWith('genome_mfa.') }.collect { file -> [meta, file, index.relativize(file)] }
 }
 
 // Helper function to check if a reference needs to be extracted
