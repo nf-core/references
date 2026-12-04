@@ -34,7 +34,7 @@
             8,
             {
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": "1.24",
+                    "htslib": "1.25",
                     "xz": "5.8.3"
                 }
             },
@@ -66,10 +66,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-08-14T15:33:26.515103259",
+        "timestamp": "2026-12-04T15:23:39.224381961",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.0"
         }
     }
 }

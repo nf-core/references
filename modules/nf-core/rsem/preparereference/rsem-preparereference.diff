@@ -4,7 +4,7 @@ Changes in component 'nf-core/rsem/preparereference'
 Changes in 'rsem/preparereference/main.nf':
 --- modules/nf-core/rsem/preparereference/main.nf
 +++ modules/nf-core/rsem/preparereference/main.nf
-@@ -8,12 +8,11 @@
+@@ -11,12 +11,11 @@
          'community.wave.seqera.io/library/rsem_star:5acb4e8c03239c32' }"
  
      input:
