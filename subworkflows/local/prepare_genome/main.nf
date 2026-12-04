@@ -48,9 +48,9 @@ workflow PREPARE_GENOME {
 
     ch_bowtie2_build = BOWTIE2_BUILD(fasta.filter { meta, _fasta -> 'bowtie2' in tools && meta.run_bowtie2 })
 
-    ch_bwamem1_index = BWAMEM1_INDEX(fasta.filter { meta, _fasta -> 'bwamem1' in tools && meta.run_bwamem1 })
+    ch_bwamem1_index = BWAMEM1_INDEX(fasta.filter { meta, _fasta -> 'bwamem1' in tools && meta.run_bwamem1 }, [])
 
-    ch_bwamem2_index = BWAMEM2_INDEX(fasta.filter { meta, _fasta -> 'bwamem2' in tools && meta.run_bwamem2 })
+    ch_bwamem2_index = BWAMEM2_INDEX(fasta.filter { meta, _fasta -> 'bwamem2' in tools && meta.run_bwamem2 }, [])
 
     // Plain bwa-mem3 alignment uses the bwa-mem2 index, so only the methylation (--meth) index is built here.
     // `--meth` comes from ext.args in conf/modules.config: a user ext.args override could drop it, so check the output.
@@ -64,7 +64,7 @@ workflow PREPARE_GENOME {
     ch_dragmap_hashtable = DRAGMAP_HASHTABLE(fasta.filter { meta, _fasta -> 'dragmap' in tools && meta.run_dragmap })
 
     // Annotation and transcript resources
-    ch_gffread = GFFREAD(join_by_meta_id(fasta, gff.filter { meta, _gff -> ('hisat2' in tools || 'kallisto' in tools || 'rsem' in tools || 'rsem_make_transcript_fasta' in tools || 'salmon' in tools || 'star' in tools) && meta.run_gffread }))
+    ch_gffread = GFFREAD(join_by_meta_id(fasta, gff.filter { meta, _gff -> ('hisat2' in tools || 'kallisto' in tools || 'rsem' in tools || 'rsem_make_transcript_fasta' in tools || 'salmon' in tools || 'star' in tools) && meta.run_gffread }).map { meta, _fasta, gff_ -> [meta, gff_] }, [])
 
     gtf = gtf.mix(ch_gffread.gtf).groupBy().map { meta, gtf_ -> gtf_[1] ? [meta, gtf_[1]] : [meta, gtf_[0]] }
 
@@ -93,12 +93,12 @@ workflow PREPARE_GENOME {
 
     fasta_fai = fasta_fai.mix(ch_samtools_faidx.fai)
 
-    ch_build_intervals = BUILD_INTERVALS(fasta_fai.filter { meta, _fasta_fai -> 'intervals' in tools && meta.run_intervals }, [], false)
+    ch_build_intervals = BUILD_INTERVALS(fasta_fai.filter { meta, _fasta_fai -> 'intervals' in tools && meta.run_intervals }.map { meta, fasta_fai_ -> [meta, fasta_fai_, "bed"] }, [], false)
 
     ch_msisensorpro_scan = MSISENSORPRO_SCAN(fasta.filter { meta, _fasta -> 'msisensorpro' in tools && meta.run_msisensorpro })
 
     ch_bgziptabix = HTSLIB_BGZIPTABIX(
-        vcf.filter { meta, _vcf -> 'tabix' in tools && meta.run_tabix }.map { meta, vcf_ -> [meta, vcf_, null, null] },
+        vcf.filter { meta, _vcf -> 'tabix' in tools && meta.run_tabix }.map { meta, vcf_ -> [meta, vcf_, [], []] },
         "compress",
         true,
         "vcf",
