@@ -59,7 +59,7 @@
             6,
             {
                 "GFFREAD": {
-                    "gffread": "0.12.7"
+                    "gffread": "0.12.9"
                 },
                 "NCBIDATASETSCLI_DATASETS": {
                     "gunzip": "1.12",
@@ -97,10 +97,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-09-22T16:29:02.083049203",
+        "timestamp": "2026-12-04T17:32:00.990641511",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.10.0"
         }
     },
     "-profile test --tools hisat2 - E.Coli no hisat2_skip_splice_sites - fails": {
@@ -139,7 +139,7 @@
             7,
             {
                 "GFFREAD": {
-                    "gffread": "0.12.7"
+                    "gffread": "0.12.9"
                 },
                 "HISAT2_BUILD": {
                     "hisat2": "2.2.3"
@@ -196,10 +196,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-09-22T16:44:02.471513343",
+        "timestamp": "2026-12-04T17:31:40.557648941",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.10.0"
         }
     }
 }

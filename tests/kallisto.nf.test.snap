@@ -4,7 +4,7 @@
             7,
             {
                 "GFFREAD": {
-                    "gffread": "0.12.7"
+                    "gffread": "0.12.9"
                 },
                 "KALLISTO_INDEX": {
                     "kallisto": "0.52.0"
@@ -46,10 +46,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-09-21T13:16:16.210977503",
+        "timestamp": "2026-12-04T17:35:33.424571936",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.10.0"
         }
     },
     "-profile test --tools kallisto,rsem_make_transcript_fasta --input references-datasheets/latest/genomes/Homo_sapiens/nf-core/GRCh38_chr21_MT.yml": {
