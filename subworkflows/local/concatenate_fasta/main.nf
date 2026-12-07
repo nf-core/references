@@ -18,6 +18,8 @@ workflow CONCATENATE_FASTA {
         .groupTuple()
         .map { key, fasta_ -> [key.getGroupTarget(), fasta_] }
 
+    FIND_CONCATENATE(parts)
+
     emit:
-    fasta = FIND_CONCATENATE(parts).file_out // channel: [meta, <genome>.fasta]
+    fasta = FIND_CONCATENATE.out.file_out // channel: [meta, <genome>.fasta]
 }
