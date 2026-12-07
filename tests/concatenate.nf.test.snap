@@ -1,5 +1,5 @@
 {
-    "--tools faidx with a list of fasta files": {
+    "--tools faidx on spiked-in fasta": {
         "content": [
             8,
             {
@@ -42,7 +42,7 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-07T17:29:17.756428335",
+        "timestamp": "2026-12-07T17:49:07.914488115",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
