@@ -133,10 +133,22 @@
             },
             "fasta": {
                 "meta": ["fasta"],
-                "type": "string",
-                "exists": true,
-                "pattern": "^\\S+\\.f(ast|n)?a(\\.gz)?$",
-                "errorMessage": "Fasta file [required when creating a reference] must be an existing file ending in '.fa', '.fasta' or '.fna' that does not contain spaces. This file can be gzipped."
+                "anyOf": [
+                    {
+                        "type": "string",
+                        "exists": true,
+                        "pattern": "^\\S+\\.f(ast|n)?a(\\.gz)?$"
+                    },
+                    {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "exists": true,
+                            "pattern": "^\\S+\\.f(ast|n)?a(\\.gz)?$"
+                        }
+                    }
+                ],
+                "errorMessage": "Fasta file [required when creating a reference] must be an existing file (or list of existing files, concatenated into one fasta) ending in '.fa', '.fasta' or '.fna' that does not contain spaces. These files can be gzipped."
             },
             "fasta_dict": {
                 "meta": ["fasta_dict"],

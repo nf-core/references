@@ -1,0 +1,51 @@
+{
+    "--tools faidx with a list of fasta files": {
+        "content": [
+            8,
+            {
+                "FIND_CONCATENATE": {
+                    "coreutils": "9.4",
+                    "find": "4.6.0",
+                    "pigz": "2.8"
+                },
+                "GUNZIP": {
+                    "gunzip": "1.13"
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": "1.24"
+                }
+            },
+            [
+                "Homo_sapiens",
+                "Homo_sapiens/nf-core",
+                "Homo_sapiens/nf-core/GRCh38_chr21_lambda_pUC19",
+                "Homo_sapiens/nf-core/GRCh38_chr21_lambda_pUC19/Sequence",
+                "Homo_sapiens/nf-core/GRCh38_chr21_lambda_pUC19/Sequence/WholeGenomeFasta",
+                "Homo_sapiens/nf-core/GRCh38_chr21_lambda_pUC19/Sequence/WholeGenomeFasta/GRCh38_chr21_lambda_pUC19.fasta",
+                "Homo_sapiens/nf-core/GRCh38_chr21_lambda_pUC19/Sequence/WholeGenomeFasta/GRCh38_chr21_lambda_pUC19.fasta.fai",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/llms-full.txt",
+                "multiqc/multiqc_data/multiqc.log",
+                "multiqc/multiqc_data/multiqc.parquet",
+                "multiqc/multiqc_data/multiqc_citations.txt",
+                "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_software_versions.txt",
+                "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/nf_core_references_software_mqc_versions.yml"
+            ],
+            [
+                "GRCh38_chr21_lambda_pUC19.fasta:md5,ed2a8f30617628e4e07869613d8192f6",
+                "GRCh38_chr21_lambda_pUC19.fasta.fai:md5,4ea79fec2cf698d8bc055944e6fd1afa",
+                "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
+            ]
+        ],
+        "timestamp": "2026-12-07T17:29:17.756428335",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
+        }
+    }
+}

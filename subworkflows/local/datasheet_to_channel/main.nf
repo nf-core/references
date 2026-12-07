@@ -63,7 +63,10 @@ workflow DATASHEET_TO_CHANNEL {
             if (meta.star_genomeSAindexNbases) {
                 meta_extra += record(star_genomeSAindexNbases: meta.star_genomeSAindexNbases)
             }
-            [reduceMeta(meta) + meta_extra, meta.fasta.contains('ncbi.nlm.nih.gov') ? meta.fasta : file(meta.fasta, checkIfExists: true)]
+            def fasta_ = meta.fasta instanceof List
+                ? meta.fasta.collect { fasta_part -> file(fasta_part, checkIfExists: true) }
+                : meta.fasta.contains('ncbi.nlm.nih.gov') ? meta.fasta : file(meta.fasta, checkIfExists: true)
+            [reduceMeta(meta) + meta_extra, fasta_]
         }
 
     fasta_dict = datasheet
@@ -141,7 +144,7 @@ workflow DATASHEET_TO_CHANNEL {
     ascat_loci_rt    = ascat_loci_rt // channel: [meta, *.ascat_loci_rt.txt]
     chr_dir          = chr_dir // channel: [meta, *.chr_dir]
     intervals_bed    = intervals_bed // channel: [meta, *.bed]
-    fasta            = fasta // channel: [meta, *.f(ast|n)?a]
+    fasta            = fasta // channel: [meta, *.f(ast|n)?a] or [meta, [*.f(ast|n)?a]]
     fasta_dict       = fasta_dict // channel: [meta, *.f(ast|n)?a.dict]
     fasta_fai        = fasta_fai // channel: [meta, *.f(ast|n)?a.fai]
     fasta_sizes      = fasta_sizes // channel: [meta, *.f(ast|n)?a.sizes]
