@@ -56,14 +56,9 @@ workflow NFCORE_REFERENCES {
     chr_dir_input = need_extract(ch_datasheet.chr_dir, 'chr_dir')
 
     // Files of a fasta list are extracted if needed, then concatenated into one fasta
-    fasta_to_concatenate = ch_datasheet.fasta.branch { _meta, fasta_ ->
-        list: fasta_ instanceof List
-        single: true
-    }
+    fasta_part_input = need_extract(ch_datasheet.fasta_parts, 'fasta_part')
 
-    fasta_part_input = need_extract(fasta_to_concatenate.list.transpose(), 'fasta_part')
-
-    fasta_download_input = need_ncbi_download(fasta_to_concatenate.single, 'fasta')
+    fasta_download_input = need_ncbi_download(ch_datasheet.fasta, 'fasta')
     gff_download_input = need_ncbi_download(ch_datasheet.gff, 'gff')
     gtf_download_input = need_ncbi_download(ch_datasheet.gtf, 'gtf')
 
@@ -128,7 +123,7 @@ workflow NFCORE_REFERENCES {
     // TODO: check if more references need to be extracted
     altliftoverfile = false
 
-    concatenated_fasta = FIND_CONCATENATE(fasta_part_input.not_extracted.mix(extracted_fasta_part).groupTuple()).file_out.map { meta, fasta_ -> [meta + record(reference: 'fasta'), fasta_] }
+    concatenated_fasta = FIND_CONCATENATE(fasta_part_input.not_extracted.mix(extracted_fasta_part).map { meta, fasta_ -> [groupKey(meta, meta.fasta_parts), fasta_] }.groupTuple().map { key, fasta_ -> [key.getGroupTarget(), fasta_] }).file_out.map { meta, fasta_ -> [meta + record(reference: 'fasta'), fasta_] }
 
     fasta = fasta_input.not_extracted.mix(extracted_fasta, concatenated_fasta, ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
     gff = gff_input.not_extracted.mix(extracted_gff, ch_ncbidatasetscli_datasets.gff.map { meta, file -> [meta + record(reference: 'gff', file: 'gff'), file] })
