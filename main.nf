@@ -16,9 +16,9 @@
 */
 
 include { ARCHIVE_EXTRACT          } from './subworkflows/nf-core/archive_extract'
-include { FIND_CONCATENATE         } from './modules/nf-core/find/concatenate'
 include { NCBIDATASETSCLI_DATASETS } from './modules/local/ncbidatasetscli/datasets'
 include { WRITE_FILE               } from './modules/local/writefile'
+include { CONCATENATE_FASTA        } from './subworkflows/local/concatenate_fasta'
 include { DATASHEET_TO_CHANNEL     } from './subworkflows/local/datasheet_to_channel'
 include { defineToolsList          } from './subworkflows/local/utils_nfcore_references_pipeline'
 include { PIPELINE_COMPLETION      } from './subworkflows/local/utils_nfcore_references_pipeline'
@@ -55,8 +55,8 @@ workflow NFCORE_REFERENCES {
     ascat_loci_rt_input = need_extract(ch_datasheet.ascat_loci_rt, 'ascat_loci_rt')
     chr_dir_input = need_extract(ch_datasheet.chr_dir, 'chr_dir')
 
-    // Files of a fasta list are extracted if needed, then concatenated into one fasta
-    fasta_part_input = need_extract(ch_datasheet.fasta_parts, 'fasta_part')
+    // Files of a fasta list are concatenated into one fasta
+    concatenated_fasta = CONCATENATE_FASTA(ch_datasheet.fasta_parts).fasta.map { meta, fasta_ -> [meta + record(reference: 'fasta'), fasta_] }
 
     fasta_download_input = need_ncbi_download(ch_datasheet.fasta, 'fasta')
     gff_download_input = need_ncbi_download(ch_datasheet.gff, 'gff')
@@ -99,7 +99,6 @@ workflow NFCORE_REFERENCES {
             ascat_loci_rt_input.to_extract,
             chr_dir_input.to_extract,
             fasta_input.to_extract,
-            fasta_part_input.to_extract,
             gff_input.to_extract,
             gtf_input.to_extract,
         )
@@ -109,12 +108,11 @@ workflow NFCORE_REFERENCES {
 
     // return to the appropriate channels
     extracted_fasta = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'fasta' }
-    extracted_fasta_part = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'fasta_part' }
     extracted_gff = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'gff' }
     extracted_gtf = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'gtf' }
 
     // This is a confidence check
-    def assigned_references = ['ascat_alleles', 'ascat_loci', 'ascat_loci_gc', 'ascat_loci_rt', 'chr_dir', 'fasta', 'fasta_part', 'gff', 'gtf'] as Set
+    def assigned_references = ['ascat_alleles', 'ascat_loci', 'ascat_loci_gc', 'ascat_loci_rt', 'chr_dir', 'fasta', 'gff', 'gtf'] as Set
     ch_archive_extract.extracted.filter { meta, _ref -> !(meta.reference in assigned_references) }.view { reference -> log.warn("Non assigned extracted reference: " + reference) }
 
     // WORKFLOW: Run pipeline
@@ -122,8 +120,6 @@ workflow NFCORE_REFERENCES {
     // Some references are not extracted because they are usually not stored in an archived format
     // TODO: check if more references need to be extracted
     altliftoverfile = false
-
-    concatenated_fasta = FIND_CONCATENATE(fasta_part_input.not_extracted.mix(extracted_fasta_part).map { meta, fasta_ -> [groupKey(meta, meta.fasta_parts), fasta_] }.groupTuple().map { key, fasta_ -> [key.getGroupTarget(), fasta_] }).file_out.map { meta, fasta_ -> [meta + record(reference: 'fasta'), fasta_] }
 
     fasta = fasta_input.not_extracted.mix(extracted_fasta, concatenated_fasta, ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
     gff = gff_input.not_extracted.mix(extracted_gff, ch_ncbidatasetscli_datasets.gff.map { meta, file -> [meta + record(reference: 'gff', file: 'gff'), file] })
