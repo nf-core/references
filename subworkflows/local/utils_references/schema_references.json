@@ -141,6 +141,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -302,6 +303,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -359,6 +361,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -410,6 +413,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -461,6 +465,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -512,6 +517,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,

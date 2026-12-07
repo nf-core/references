@@ -92,6 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#141](https://github.com/nf-core/references/pull/141) - Fix snapaligner index generation when no alt liftover file is provided
 - [#149](https://github.com/nf-core/references/pull/149) - Fix params access
 - [#161](https://github.com/nf-core/references/pull/161) - Fix `input` mimetype from `text/csv` to `text/yaml`
+- [#177](https://github.com/nf-core/references/pull/177) - Reject empty `fasta` and `vcf_*_vcf` lists in datasheets, which skipped the entry without an error
 
 ### Dependencies
 
