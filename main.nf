@@ -55,7 +55,7 @@ workflow NFCORE_REFERENCES {
     ascat_loci_rt_input = need_extract(ch_datasheet.ascat_loci_rt, 'ascat_loci_rt')
     chr_dir_input = need_extract(ch_datasheet.chr_dir, 'chr_dir')
 
-    // The files of a fasta list are extracted if needed, then concatenated into one fasta
+    // Files of a fasta list are extracted if needed, then concatenated into one fasta
     fasta_to_concatenate = ch_datasheet.fasta.branch { _meta, fasta_ ->
         list: fasta_ instanceof List
         single: true

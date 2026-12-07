@@ -208,7 +208,7 @@ An entry lists what a genome already provides. Only `genome` is required; the pi
 Format rules:
 
 - Supply an artefact and the pipeline skips building it. `fasta_fai`, `fasta_dict`, `bwamem1_index`, `star_index`, `hisat2_index`, and the other index fields work this way, so one entry can mix built and provided assets.
-- `fasta` accepts a single path or a list. The files of a list are concatenated, sorted by file name, into one `<genome>.fasta`, for example a genome with its spike-in control contigs. Their file names must differ, and an NCBI URL in a list is downloaded as a plain file.
+- `fasta` accepts a single path or a list. A list is concatenated in file name order into one `<genome>.fasta`, for example a genome with its spike-in controls. Gzipped and uncompressed files can be mixed, file names must differ, and an NCBI URL is downloaded as a plain file.
 - The `vcf_*_vcf` fields accept a single path or a list. A matching `vcf_*_vcf_tbi` list pairs by position, and a `null` entry means the pipeline builds that index.
 - The `*_source` fields record provenance and become the `Annotation/<source>` segment of the published path.
 - Any path may carry a `${params.references_base_path}` placeholder (see `--references_base_path`).

@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#161](https://github.com/nf-core/references/pull/161) - Add `errorMessage` validation messages to `nextflow_schema.json` parameters
 - [#173](https://github.com/nf-core/references/pull/173) - Add `bwamem3meth` tool (bwa-mem3 `--meth` index) and a `methylseq` tool bundle
 - [#174](https://github.com/nf-core/references/pull/174) - Add `bismark_bowtie2_combined` and `bismark_hisat2_combined` tools to the `methylseq` bundle
-- [#177](https://github.com/nf-core/references/pull/177) - Concatenate a list of `fasta` files into one fasta (e.g. a genome with spike-in controls)
+- [#177](https://github.com/nf-core/references/pull/177) - Support a list of files in the datasheet `fasta` field, concatenated into one fasta (e.g. a genome with spike-in controls)
 
 ### Changed
 
