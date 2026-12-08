@@ -2,6 +2,7 @@ nextflow.enable.types = true
 
 process WRITE_FILE {
     tag name
+    label 'process_low_memory'
 
     input:
     record(
