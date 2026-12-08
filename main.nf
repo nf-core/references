@@ -18,6 +18,7 @@
 include { ARCHIVE_EXTRACT          } from './subworkflows/nf-core/archive_extract'
 include { NCBIDATASETSCLI_DATASETS } from './modules/local/ncbidatasetscli/datasets'
 include { WRITE_FILE               } from './modules/local/writefile'
+include { CONCATENATE_FASTA        } from './subworkflows/local/concatenate_fasta'
 include { DATASHEET_TO_CHANNEL     } from './subworkflows/local/datasheet_to_channel'
 include { defineToolsList          } from './subworkflows/local/utils_nfcore_references_pipeline'
 include { PIPELINE_COMPLETION      } from './subworkflows/local/utils_nfcore_references_pipeline'
@@ -53,6 +54,9 @@ workflow NFCORE_REFERENCES {
     ascat_loci_gc_input = need_extract(ch_datasheet.ascat_loci_gc, 'ascat_loci_gc')
     ascat_loci_rt_input = need_extract(ch_datasheet.ascat_loci_rt, 'ascat_loci_rt')
     chr_dir_input = need_extract(ch_datasheet.chr_dir, 'chr_dir')
+
+    // Files of a fasta list are concatenated into one fasta
+    concatenated_fasta = CONCATENATE_FASTA(ch_datasheet.fasta_parts).fasta.map { meta, fasta_ -> [meta + record(reference: 'fasta'), fasta_] }
 
     fasta_download_input = need_ncbi_download(ch_datasheet.fasta, 'fasta')
     gff_download_input = need_ncbi_download(ch_datasheet.gff, 'gff')
@@ -117,7 +121,7 @@ workflow NFCORE_REFERENCES {
     // TODO: check if more references need to be extracted
     altliftoverfile = false
 
-    fasta = fasta_input.not_extracted.mix(extracted_fasta, ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
+    fasta = fasta_input.not_extracted.mix(extracted_fasta, concatenated_fasta, ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
     gff = gff_input.not_extracted.mix(extracted_gff, ch_ncbidatasetscli_datasets.gff.map { meta, file -> [meta + record(reference: 'gff', file: 'gff'), file] })
     gtf = gtf_input.not_extracted.mix(extracted_gtf, ch_ncbidatasetscli_datasets.gtf.map { meta, file -> [meta + record(reference: 'gtf', file: 'gtf'), file] })
 
@@ -149,7 +153,7 @@ workflow NFCORE_REFERENCES {
     bwamem3meth_index              = ch_references.bwamem3meth_index
     chr_dir                        = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'chr_dir' }
     dragmap_hashmap                = ch_references.dragmap_hashmap
-    fasta                          = extracted_fasta.mix(ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
+    fasta                          = extracted_fasta.mix(concatenated_fasta, ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
     fasta_dict                     = ch_references.fasta_dict
     fasta_fai                      = ch_references.fasta_fai
     fasta_sizes                    = ch_references.fasta_sizes

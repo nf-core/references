@@ -133,10 +133,23 @@
             },
             "fasta": {
                 "meta": ["fasta"],
-                "type": "string",
-                "exists": true,
-                "pattern": "^\\S+\\.f(ast|n)?a(\\.gz)?$",
-                "errorMessage": "Fasta file [required when creating a reference] must be an existing file ending in '.fa', '.fasta' or '.fna' that does not contain spaces. This file can be gzipped."
+                "anyOf": [
+                    {
+                        "type": "string",
+                        "exists": true,
+                        "pattern": "^\\S+\\.f(ast|n)?a(\\.gz)?$"
+                    },
+                    {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "string",
+                            "exists": true,
+                            "pattern": "^\\S+\\.f(ast|n)?a(\\.gz)?$"
+                        }
+                    }
+                ],
+                "errorMessage": "Fasta file [required when creating a reference] must be an existing file, or a list of existing files to concatenate, ending in '.fa', '.fasta' or '.fna' that does not contain spaces. These files can be gzipped."
             },
             "fasta_dict": {
                 "meta": ["fasta_dict"],
@@ -290,6 +303,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -347,6 +361,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -398,6 +413,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -449,6 +465,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,
@@ -500,6 +517,7 @@
                     },
                     {
                         "type": "array",
+                        "minItems": 1,
                         "items": {
                             "type": "string",
                             "exists": true,

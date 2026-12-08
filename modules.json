@@ -40,6 +40,11 @@
                         "git_sha": "a98c3221c21b131a7d3ed1f105c7a636ac6057bc",
                         "installed_by": ["modules"]
                     },
+                    "find/concatenate": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
                     "gatk4/createsequencedictionary": {
                         "branch": "master",
                         "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",

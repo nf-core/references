@@ -34,7 +34,7 @@ workflow DATASHEET_TO_CHANNEL {
         .filter { meta, _readme -> meta.intervals_bed }
         .map { meta, _readme -> [reduceMeta(meta), file(meta.intervals_bed, checkIfExists: true)] }
 
-    fasta = datasheet
+    fasta_entries = datasheet
         .filter { meta, _readme -> meta.fasta }
         .map { meta, _readme ->
             def meta_extra = record(run_bismark_bowtie2_combined: meta.bismark_bowtie2_combined_index ? false : true)
@@ -63,8 +63,17 @@ workflow DATASHEET_TO_CHANNEL {
             if (meta.star_genomeSAindexNbases) {
                 meta_extra += record(star_genomeSAindexNbases: meta.star_genomeSAindexNbases)
             }
-            [reduceMeta(meta) + meta_extra, meta.fasta.contains('ncbi.nlm.nih.gov') ? meta.fasta : file(meta.fasta, checkIfExists: true)]
+            [reduceMeta(meta) + meta_extra, meta.fasta]
         }
+
+    fasta = fasta_entries
+        .filter { _meta, fasta_ -> !(fasta_ instanceof List) }
+        .map { meta, fasta_ -> [meta, fasta_.contains('ncbi.nlm.nih.gov') ? fasta_ : file(fasta_, checkIfExists: true)] }
+
+    // One entry per file of a fasta list, fasta_parts is the number of files to concatenate
+    fasta_parts = fasta_entries
+        .filter { _meta, fasta_ -> fasta_ instanceof List }
+        .flatMap { meta, fasta_ -> fasta_.collect { fasta_part -> [meta + record(fasta_parts: fasta_.size()), file(fasta_part, checkIfExists: true)] } }
 
     fasta_dict = datasheet
         .filter { meta, _readme -> meta.fasta_dict }
@@ -142,6 +151,7 @@ workflow DATASHEET_TO_CHANNEL {
     chr_dir          = chr_dir // channel: [meta, *.chr_dir]
     intervals_bed    = intervals_bed // channel: [meta, *.bed]
     fasta            = fasta // channel: [meta, *.f(ast|n)?a]
+    fasta_parts      = fasta_parts // channel: [meta, *.f(ast|n)?a], one per file of a fasta list
     fasta_dict       = fasta_dict // channel: [meta, *.f(ast|n)?a.dict]
     fasta_fai        = fasta_fai // channel: [meta, *.f(ast|n)?a.fai]
     fasta_sizes      = fasta_sizes // channel: [meta, *.f(ast|n)?a.sizes]
