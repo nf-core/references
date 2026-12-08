@@ -96,7 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#177](https://github.com/nf-core/references/pull/177) - Reject empty `fasta` and `vcf_*_vcf` lists in datasheets, which skipped the entry without an error
 - [#178](https://github.com/nf-core/references/pull/178) - Request 1 GB for `WRITE_FILE`, which runs in the head job and failed there with the 6 GB default
 - [#179](https://github.com/nf-core/references/pull/179) - Fix `bwamem3meth` output check and Bismark index publishing on S3
-- [#181](https://github.com/nf-core/references/pull/181) - Copy the FASTA into Bismark index folders, which were published on S3 with a link to the work directory instead of the genome
+- [#181](https://github.com/nf-core/references/pull/181) - Fix Bismark index FASTA published as a link on S3
 
 ### Dependencies
 
