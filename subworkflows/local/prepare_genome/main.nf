@@ -55,7 +55,7 @@ workflow PREPARE_GENOME {
     // Plain bwa-mem3 alignment uses the bwa-mem2 index, so only the methylation (--meth) index is built here.
     // `--meth` comes from ext.args in conf/modules.config: a user ext.args override could drop it, so check the output.
     ch_bwamem3meth_index = BWAMEM3METH_INDEX(fasta.filter { meta, _fasta -> 'bwamem3meth' in tools && meta.run_bwamem3meth }).index.map { meta, index ->
-        if (!files("${index}/*.meth.bwt.2bit.64")) {
+        if (!index.listFiles().any { file -> file.name.endsWith('.meth.bwt.2bit.64') }) {
             error("BWAMEM3METH_INDEX output for ${meta.id} has no *.meth.bwt.2bit.64: check that ext.args for BWAMEM3METH_INDEX includes --meth")
         }
         [meta, index]
