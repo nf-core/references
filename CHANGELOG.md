@@ -98,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#178](https://github.com/nf-core/references/pull/178) - Request 1 GB for `WRITE_FILE`, which runs in the head job and failed there with the 6 GB default
 - [#179](https://github.com/nf-core/references/pull/179) - Fix `bwamem3meth` output check and Bismark index publishing on S3
 - [#181](https://github.com/nf-core/references/pull/181) - Fix Bismark index FASTA published as a link on S3
+- [#182](https://github.com/nf-core/references/pull/182) - Report bwa-mem2 2.3 and RSEM 1.3.3 versions (patched modules), and record Bismark index paths as strings in lineage
 
 ### Dependencies
 

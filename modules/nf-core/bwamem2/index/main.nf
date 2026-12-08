@@ -19,7 +19,8 @@ process BWAMEM2_INDEX {
 
     output:
     tuple val(meta), path("${outdir}"), emit: index
-    tuple val("${task.process}"), val('bwamem2'), eval('bwa-mem2 version | grep -o -E "[0-9]+(\\.[0-9]+)+"'), emit: versions_bwamem2, topic: versions
+    // bwa-mem2 2.3 still prints 2.2.1 as its version
+    tuple val("${task.process}"), val('bwamem2'), val('2.3'), emit: versions_bwamem2, topic: versions
 
     when:
     task.ext.when == null || task.ext.when

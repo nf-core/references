@@ -610,7 +610,7 @@ def annotationDir(meta) {
 
 // Every file of a Bismark genome folder, with its path in the folder, except the genome_mfa.* intermediates that alignment never reads
 def bismarkIndexFiles(meta, index) {
-    return files("${index.toUriString()}/**").findAll { file -> !file.name.startsWith('genome_mfa.') }.collect { file -> [meta, file, index.relativize(file)] }
+    return files("${index.toUriString()}/**").findAll { file -> !file.name.startsWith('genome_mfa.') }.collect { file -> [meta, file, index.relativize(file).toString()] }
 }
 
 // Helper function to check if a reference needs to be extracted

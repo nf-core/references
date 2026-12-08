@@ -50,7 +50,7 @@
                     "bwa": "0.7.19-r1273"
                 },
                 "BWAMEM2_INDEX": {
-                    "bwamem2": "2.2.1"
+                    "bwamem2": "2.3"
                 },
                 "DRAGMAP_HASHTABLE": {
                     "dragmap": "1.2.1"
@@ -90,12 +90,12 @@
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.pac",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.sa",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.0123",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.amb",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.ann",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.bwt.2bit.64",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.pac",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.0123",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.amb",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.ann",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.bwt.2bit.64",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.pac",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/WholeGenomeFasta",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/WholeGenomeFasta/genome.dict",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/WholeGenomeFasta/genome.fasta.fai",

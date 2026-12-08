@@ -28,7 +28,8 @@
                     "bwamem2/index": {
                         "branch": "master",
                         "git_sha": "baaeefb43222b8e9b253330d70d95dce2885b40a",
-                        "installed_by": ["modules"]
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/bwamem2/index/bwamem2-index.diff"
                     },
                     "bwamem3/index": {
                         "branch": "master",
