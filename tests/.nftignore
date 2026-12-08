@@ -17,8 +17,8 @@
 **/dragmap/*/hash_table.cfg.bin
 **/dragmap/*/hash_table_stats.txt
 **/kallisto
-**/snap/GenomeIndexHash
-**/snap/OverflowTable
+**/snap/*/GenomeIndexHash
+**/snap/*/OverflowTable
 .DS_Store
 multiqc/multiqc_data/llms-full.txt
 multiqc/multiqc_data/multiqc.log
