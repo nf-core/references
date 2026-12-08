@@ -94,6 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#149](https://github.com/nf-core/references/pull/149) - Fix params access
 - [#161](https://github.com/nf-core/references/pull/161) - Fix `input` mimetype from `text/csv` to `text/yaml`
 - [#177](https://github.com/nf-core/references/pull/177) - Reject empty `fasta` and `vcf_*_vcf` lists in datasheets, which skipped the entry without an error
+- [#178](https://github.com/nf-core/references/pull/178) - Request 1 GB for `WRITE_FILE`, which runs in the head job and failed there with the 6 GB default
 - [#179](https://github.com/nf-core/references/pull/179) - Fix `bwamem3meth` output check and Bismark index publishing on S3
 
 ### Dependencies
