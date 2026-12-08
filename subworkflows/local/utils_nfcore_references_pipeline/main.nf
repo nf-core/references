@@ -243,31 +243,6 @@ def defineToolsList(input_tools_bundle, input_tools, input_skip) {
 
     // tool bundles
     def bundles = [
-        'all': [
-            'bismark_bowtie2_combined',
-            'bismark_hisat2_combined',
-            'bowtie1',
-            'bowtie2',
-            'bwamem1',
-            'bwamem2',
-            'bwamem3meth',
-            'createsequencedictionary',
-            'dragmap',
-            'faidx',
-            'gffread',
-            'hisat2',
-            'hisat2_extractsplicesites',
-            'intervals',
-            'kallisto',
-            'msisensorpro',
-            'rsem',
-            'rsem_make_transcript_fasta',
-            'salmon',
-            'sizes',
-            'snapaligner',
-            'star',
-            'tabix',
-        ],
         'methylseq': [
             'bismark_bowtie2_combined',
             'bismark_hisat2_combined',

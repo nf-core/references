@@ -18,7 +18,6 @@ Select a predefined bundle of tools. Available bundles:
 
 | Bundle      | Tools                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `all`       | All available tools                                                                                                                  |
 | `methylseq` | bismark_bowtie2_combined, bismark_hisat2_combined, bwamem1, bwamem3meth, faidx                                                       |
 | `rnaseq`    | bowtie1, bowtie2, faidx, gffread, hisat2, hisat2_extractsplicesites, kallisto, rsem, rsem_make_transcript_fasta, salmon, sizes, star |
 | `sarek`     | bwamem1, bwamem2, createsequencedictionary, dragmap, faidx, intervals, msisensorpro, snapaligner, tabix                              |
@@ -36,9 +35,6 @@ Pass its `bwamem3meth_index` to methylseq's `--bwamem3_index`. The bwa-mem3 meth
 
 # Build all Sarek references
 --tools_bundle sarek
-
-# Build everything
---tools_bundle all
 
 # Download genome/annotation only, no tool indices
 --tools_bundle null
@@ -63,9 +59,6 @@ Remove specific tools from the final selection (overrides bundles and `--tools`)
 ```bash
 # Build all RNA-seq references except hisat2 and kallisto
 --tools_bundle rnaseq --skip_tools hisat2,kallisto
-
-# Build everything except dragmap and tabix
---tools_bundle all --skip_tools dragmap,tabix
 ```
 
 ## HISAT2 index options
