@@ -368,30 +368,30 @@ workflow {
     ascat_loci                     = ch_nfcore_references.ascat_loci
     ascat_loci_gc                  = ch_nfcore_references.ascat_loci_gc
     ascat_loci_rt                  = ch_nfcore_references.ascat_loci_rt
-    bismark_bowtie2_combined_index = ch_nfcore_references.bismark_bowtie2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }
-    bismark_hisat2_combined_index  = ch_nfcore_references.bismark_hisat2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }
-    bowtie1_index                  = ch_nfcore_references.bowtie1_index
-    bowtie2_index                  = ch_nfcore_references.bowtie2_index
-    bwamem1_index                  = ch_nfcore_references.bwamem1_index
-    bwamem2_index                  = ch_nfcore_references.bwamem2_index
-    bwamem3meth_index              = ch_nfcore_references.bwamem3meth_index
+    bismark_bowtie2_combined_index = ch_nfcore_references.bismark_bowtie2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }.combine(toolVersion('BISMARK_BOWTIE2_COMBINED_INDEX', 'bismark'))
+    bismark_hisat2_combined_index  = ch_nfcore_references.bismark_hisat2_combined_index.flatMap { meta, index -> bismarkIndexFiles(meta, index) }.combine(toolVersion('BISMARK_HISAT2_COMBINED_INDEX', 'bismark'))
+    bowtie1_index                  = ch_nfcore_references.bowtie1_index.combine(toolVersion('BOWTIE1_BUILD', 'bowtie'))
+    bowtie2_index                  = ch_nfcore_references.bowtie2_index.combine(toolVersion('BOWTIE2_BUILD', 'bowtie2'))
+    bwamem1_index                  = ch_nfcore_references.bwamem1_index.combine(toolVersion('BWAMEM1_INDEX', 'bwa'))
+    bwamem2_index                  = ch_nfcore_references.bwamem2_index.combine(toolVersion('BWAMEM2_INDEX', 'bwamem2'))
+    bwamem3meth_index              = ch_nfcore_references.bwamem3meth_index.combine(toolVersion('BWAMEM3METH_INDEX', 'bwamem3'))
     chr_dir                        = ch_nfcore_references.chr_dir
-    dragmap_hashmap                = ch_nfcore_references.dragmap_hashmap
+    dragmap_hashmap                = ch_nfcore_references.dragmap_hashmap.combine(toolVersion('DRAGMAP_HASHTABLE', 'dragmap'))
     fasta                          = ch_nfcore_references.fasta
     fasta_dict                     = ch_nfcore_references.fasta_dict
     fasta_fai                      = ch_nfcore_references.fasta_fai
     fasta_sizes                    = ch_nfcore_references.fasta_sizes
     gff                            = ch_nfcore_references.gff
     gtf                            = ch_nfcore_references.gtf
-    hisat2_index                   = ch_nfcore_references.hisat2_index
+    hisat2_index                   = ch_nfcore_references.hisat2_index.combine(toolVersion('HISAT2_BUILD', 'hisat2'))
     intervals_bed                  = ch_nfcore_references.intervals_bed
-    kallisto_index                 = ch_nfcore_references.kallisto_index
-    msisensorpro_list              = ch_nfcore_references.msisensorpro_list
-    rsem_index                     = ch_nfcore_references.rsem_index
-    salmon_index                   = ch_nfcore_references.salmon_index
-    snapaligner_index              = ch_nfcore_references.snapaligner_index
+    kallisto_index                 = ch_nfcore_references.kallisto_index.combine(toolVersion('KALLISTO_INDEX', 'kallisto'))
+    msisensorpro_list              = ch_nfcore_references.msisensorpro_list.combine(toolVersion('MSISENSORPRO_SCAN', 'msisensor-pro'))
+    rsem_index                     = ch_nfcore_references.rsem_index.combine(toolVersion('RSEM_PREPAREREFERENCE_GENOME', 'rsem'))
+    salmon_index                   = ch_nfcore_references.salmon_index.combine(toolVersion('SALMON_INDEX', 'salmon'))
+    snapaligner_index              = ch_nfcore_references.snapaligner_index.combine(toolVersion('SNAPALIGNER_INDEX', 'snap-aligner'))
     splice_sites                   = ch_nfcore_references.splice_sites
-    star_index                     = ch_nfcore_references.star_index
+    star_index                     = ch_nfcore_references.star_index.combine(toolVersion('STAR_GENOMEGENERATE', 'star'))
     transcript_fasta               = ch_nfcore_references.transcript_fasta
     vcf_tbi                        = ch_nfcore_references.vcf_tbi
 }
@@ -424,38 +424,38 @@ output {
         }
     }
     bismark_bowtie2_combined_index {
-        path { meta, file, relative_path ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Bowtie2/${relative_path}"
+        path { meta, file, relative_path, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/${version}/Bowtie2/${relative_path}"
         }
     }
     bismark_hisat2_combined_index {
-        path { meta, file, relative_path ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/3.6.0/Hisat2/${relative_path}"
+        path { meta, file, relative_path, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BismarkCombinedIndex/${version}/Hisat2/${relative_path}"
         }
     }
     bowtie1_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BowtieIndex/1.3.1"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BowtieIndex/${version}"
         }
     }
     bowtie2_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/Bowtie2Index/2.5.2"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/Bowtie2Index/${version}"
         }
     }
     bwamem1_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAIndex/0.7.18"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAIndex/${version}"
         }
     }
     bwamem2_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAmem2Index/2.2.1"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAmem2Index/${version}"
         }
     }
     bwamem3meth_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAmem3MethIndex/0.18.0"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAmem3MethIndex/${version}"
         }
     }
     chr_dir {
@@ -464,8 +464,8 @@ output {
         }
     }
     dragmap_hashmap {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/dragmap/1.2.1"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/dragmap/${version}"
         }
     }
     fasta {
@@ -490,17 +490,17 @@ output {
     }
     gtf {
         path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Annotation/Genes/${file.fileName}"
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Annotation/Genes/${annotationDir(meta)}${file.fileName}"
         }
     }
     gff {
         path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Annotation/Genes/${file.fileName}"
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Annotation/Genes/${annotationDir(meta)}${file.fileName}"
         }
     }
     hisat2_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/Hisat2Index/" + (meta.annotation_version == 'unknown' ? '' : meta.annotation_version) + "/2.2.3"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/Hisat2Index/${annotationDir(meta)}${version}"
         }
     }
     intervals_bed {
@@ -509,43 +509,43 @@ output {
         }
     }
     kallisto_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/KallistoIndex/" + (meta.annotation_version == 'unknown' ? '' : meta.annotation_version) + "/0.52.0/${file.fileName}"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/KallistoIndex/${annotationDir(meta)}${version}/${file.fileName}"
         }
     }
     msisensorpro_list {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Annotation/msisensorpro/${file.fileName}"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Annotation/msisensorpro/${version}/${file.fileName}"
         }
     }
     rsem_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/RSEMIndex/" + (meta.annotation_version == 'unknown' ? '' : meta.annotation_version) + "/1.3.1"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/RSEMIndex/${annotationDir(meta)}${version}"
         }
     }
     salmon_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/SalmonIndex/" + (meta.annotation_version == 'unknown' ? '' : meta.annotation_version) + "/2.7.0"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/SalmonIndex/${annotationDir(meta)}${version}"
         }
     }
     snapaligner_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/snap"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/snap/${version}"
         }
     }
     splice_sites {
         path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/SpliceSites/${file.fileName}"
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/SpliceSites/${annotationDir(meta)}${file.fileName}"
         }
     }
     star_index {
-        path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/STARIndex/" + (meta.annotation_version == 'unknown' ? '' : meta.annotation_version) + "/2.7.11b"
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/STARIndex/${annotationDir(meta)}${version}"
         }
     }
     transcript_fasta {
         path { meta, file ->
-            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/TranscriptFasta/${file.fileName}"
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/TranscriptFasta/${annotationDir(meta)}${file.fileName}"
         }
     }
     vcf_tbi {
@@ -593,6 +593,19 @@ def paramsSummaryMultiqc(summary_params) {
     yaml_file_text += "${summary_section}"
 
     return yaml_file_text
+}
+
+// Version a tool reported in the versions topic, without any build suffix (0.7.19-r1273 -> 0.7.19)
+def toolVersion(process, tool) {
+    return channel.topic('versions')
+        .filter { name, tool_, _version -> name.tokenize(':')[-1] == process && tool_ == tool }
+        .map { _name, _tool, version -> version.tokenize('-')[0] }
+        .first()
+}
+
+// Annotation version folder of a published path, empty when the annotation version is unknown
+def annotationDir(meta) {
+    return meta.annotation_version == 'unknown' ? '' : "${meta.annotation_version}/"
 }
 
 // Every file of a Bismark genome folder, with its path in the folder, except the genome_mfa.* intermediates that alignment never reads

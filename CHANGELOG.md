@@ -78,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#172](https://github.com/nf-core/references/pull/172) - Template update for nf-core/tools v4.2.2
 - [#175](https://github.com/nf-core/references/pull/175) - Update nft-utils to 2.0.0 and replace `getAllFilesFromDir()` with `getAllFilesFromPath()`
 - [#176](https://github.com/nf-core/references/pull/176) - Update all modules and drop the `gffread` and `htslib/bgziptabix` patches
+- [#182](https://github.com/nf-core/references/pull/182) - Version published folders with the tool and annotation versions
 
 ### Removed
 
