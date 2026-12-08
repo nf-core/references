@@ -58,7 +58,7 @@
                     "gatk4": "4.7.0.0"
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": "1.24",
+                    "htslib": "1.25",
                     "xz": "5.8.3"
                 },
                 "MSISENSORPRO_SCAN": {
@@ -143,10 +143,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-08-14T15:44:51.878613969",
+        "timestamp": "2026-12-04T17:09:45.251759761",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.0"
         }
     }
 }

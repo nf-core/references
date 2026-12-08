@@ -7,10 +7,10 @@
                     "bowtie": "1.3.1"
                 },
                 "BOWTIE2_BUILD": {
-                    "bowtie2": "2.5.4"
+                    "bowtie2": "2.5.5"
                 },
                 "GFFREAD": {
-                    "gffread": "0.12.7"
+                    "gffread": "0.12.9"
                 },
                 "SAMTOOLS_FAIDX": {
                     "samtools": "1.24"
@@ -112,10 +112,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-08-14T15:28:45.951763349",
+        "timestamp": "2026-12-04T17:09:21.53131613",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.0"
         }
     }
 }
