@@ -81,11 +81,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- [#180](https://github.com/nf-core/references/pull/180) - Removed the `all` tool bundle
-
 - [#146](https://github.com/nf-core/references/pull/146) - Removed `index.json` output in favor of Nextflow lineage tracking
 
 - [#162](https://github.com/nf-core/references/pull/162) - Removed the separate `prepare_genome_dnaseq` and `prepare_genome_rnaseq` subworkflows in favour of `prepare_genome`
+
+- [#180](https://github.com/nf-core/references/pull/180) - Removed the `all` tool bundle
 
 ### Fixed
 
