@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#174](https://github.com/nf-core/references/pull/174) - Add `bismark_bowtie2_combined` and `bismark_hisat2_combined` tools to the `methylseq` bundle
 - [#177](https://github.com/nf-core/references/pull/177) - Support a list of files in the datasheet `fasta` field, concatenated into one fasta (e.g. a genome with spike-in controls)
 - [#184](https://github.com/nf-core/references/pull/184) - Add `bwameth` tool (bwa-meth index) to the `methylseq` bundle
-- [#186](https://github.com/nf-core/references/pull/186) - Add `--skip_published` to skip indexes already published in the output directory, and `--overwrite_published` to keep published files
+- [#186](https://github.com/nf-core/references/pull/186) - Add `--skip_published` and `--overwrite_published` to skip or keep already published references
 
 ### Changed
 

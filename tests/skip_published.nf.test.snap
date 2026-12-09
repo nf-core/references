@@ -1,5 +1,5 @@
 {
-    "-profile test --tools bwamem1,faidx --skip_published --overwrite_published false": {
+    "-profile test --tools bwamem1,faidx --skip_published": {
         "content": [
             5,
             [
@@ -30,7 +30,7 @@
                 "pipeline_info/nf_core_references_software_mqc_versions.yml"
             ]
         ],
-        "timestamp": "2026-12-09T17:41:05.751998586",
+        "timestamp": "2026-12-09T17:53:23.601555471",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
