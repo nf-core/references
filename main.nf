@@ -213,6 +213,9 @@ params {
     // Do not build an index already published in the output directory, whatever its version.
     skip_published: Boolean = false
 
+    // Overwrite files already published in the output directory, except MultiQC and pipeline_info which are always overwritten.
+    overwrite_published: Boolean = true
+
     // Memory threshold for HISAT2 index building. When available process memory meets or exceeds this value, splice sites and exons are used to build a splice-aware index.
     hisat2_build_memory: String = '200.GB'
 
@@ -406,9 +409,11 @@ workflow {
 output {
     multiqc {
         path "multiqc"
+        overwrite 'standard'
     }
     versions {
         path "pipeline_info"
+        overwrite 'standard'
     }
     ascat_alleles {
         path { meta, file ->

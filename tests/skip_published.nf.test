@@ -1,25 +1,45 @@
 nextflow_pipeline {
 
-    name "Skip indexes already published"
+    name "Skip and keep files already published"
     script "../main.nf"
     tag "pipeline"
 
-    test("-profile test --tools bwamem1,faidx --skip_published") {
+    test("-profile test --tools bwamem1,faidx --skip_published --overwrite_published false") {
 
         options "-output-dir ${outputDir}"
 
-        when {
-            // An older bwa index already published, any version counts
-            def published = new File("${outputDir}/Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.0")
-            published.mkdirs()
-            new File(published, 'genome.bwt').text = ''
+        def published_fai = "${outputDir}/Homo_sapiens/nf-core/GRCh38_chr21/Sequence/WholeGenomeFasta/GRCh38_chr21.fa.fai"
+        def multiqc_report = "${outputDir}/multiqc/multiqc_report.html"
+        def fai_modified = 0
+        def multiqc_modified = 0
 
+        setup {
+            // A first run of the pipeline builds and publishes the bwa and fasta indexes, with the same profiles and configs as the test run
+            def nextflow = new com.askimed.nf.test.nextflow.NextflowCommand()
+            nextflow.setScript("${projectDir}/main.nf")
+            nextflow.setParams([outdir: outputDir, tools: 'bwamem1,faidx', tools_bundle: null, skip_tools: null])
+            test.parent.profiles.each { profile -> nextflow.addProfile(profile) }
+            nextflow.addConfig(test.parent.globalConfigFile)
+            nextflow.addConfig(test.parent.localConfig)
+            nextflow.setLaunchDir(new File(launchDir))
+            nextflow.setWorkDir(new File(workDir))
+            nextflow.setLog(new File("${launchDir}/setup.nextflow.log"))
+            assert nextflow.execute() == 0
+            assert new File("${outputDir}/Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19/GRCh38_chr21.bwt").exists()
+            fai_modified = new File(published_fai).lastModified()
+            multiqc_modified = new File(multiqc_report).lastModified()
+            // Published files from the test run must get a later timestamp
+            sleep(1000)
+        }
+
+        when {
             params {
-                outdir         = "${outputDir}"
-                tools          = 'bwamem1,faidx'
-                tools_bundle   = null
-                skip_tools     = null
-                skip_published = true
+                outdir              = "${outputDir}"
+                tools               = 'bwamem1,faidx'
+                tools_bundle        = null
+                skip_tools          = null
+                skip_published      = true
+                overwrite_published = false
             }
         }
 
@@ -30,6 +50,9 @@ nextflow_pipeline {
             assertAll(
                 { assert !workflow.trace.tasks().any { task -> task.name.contains('BWAMEM1_INDEX') } },
                 { assert workflow.trace.tasks().any { task -> task.name.contains('SAMTOOLS_FAIDX') } },
+                // The rebuilt fasta index is not published again, MultiQC is
+                { assert new File(published_fai).lastModified() == fai_modified },
+                { assert new File(multiqc_report).lastModified() > multiqc_modified },
                 { assert snapshot(
                     // Number of successful tasks
                     workflow.trace.succeeded().size(),

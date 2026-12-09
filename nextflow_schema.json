@@ -91,6 +91,12 @@
                     "fa_icon": "fas fa-forward",
                     "default": false
                 },
+                "overwrite_published": {
+                    "type": "boolean",
+                    "description": "Overwrite files already published in the output directory, except MultiQC and pipeline_info which are always overwritten.",
+                    "fa_icon": "fas fa-lock",
+                    "default": true
+                },
                 "star_sjdbOverhang": {
                     "type": "integer",
                     "description": "Length of donor and acceptor splice site anchors for the STAR splice junction database; typically 1 bp less than read length.",

@@ -73,6 +73,16 @@ It covers the versioned indexes (aligners, pseudo-aligners and the `msisensorpro
 --tools_bundle rnaseq --outdir s3://nf-core-references/genomes --skip_published
 ```
 
+### `--overwrite_published`
+
+Set to `false` to never overwrite a file already in `--outdir`: references rebuilt by a run (e.g. the FASTA index) are not published again.
+MultiQC and `pipeline_info` are always overwritten.
+
+```bash
+# Keep published references immutable
+--tools_bundle rnaseq --outdir s3://nf-core-references/genomes --skip_published --overwrite_published false
+```
+
 ## HISAT2 index options
 
 ### `--hisat2_skip_splice_sites`

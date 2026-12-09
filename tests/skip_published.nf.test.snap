@@ -1,5 +1,5 @@
 {
-    "-profile test --tools bwamem1,faidx --skip_published": {
+    "-profile test --tools bwamem1,faidx --skip_published --overwrite_published false": {
         "content": [
             5,
             [
@@ -8,8 +8,12 @@
                 "Homo_sapiens/nf-core/GRCh38_chr21",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex",
-                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.0",
-                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.0/genome.bwt",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19/GRCh38_chr21.amb",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19/GRCh38_chr21.ann",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19/GRCh38_chr21.bwt",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19/GRCh38_chr21.pac",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.19/GRCh38_chr21.sa",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/WholeGenomeFasta",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/WholeGenomeFasta/GRCh38_chr21.fa.fai",
                 "multiqc",
@@ -26,7 +30,7 @@
                 "pipeline_info/nf_core_references_software_mqc_versions.yml"
             ]
         ],
-        "timestamp": "2026-12-09T17:01:32.875745068",
+        "timestamp": "2026-12-09T17:41:05.751998586",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
