@@ -8,7 +8,7 @@ Changes in 'rsem/preparereference/main.nf':
          'community.wave.seqera.io/library/rsem_star:5acb4e8c03239c32' }"
  
      input:
--    path fasta, stageAs: "rsem/*"
+-    path fasta
 -    path gtf
 +    tuple val(meta), path(fasta), path(gtf)
  
@@ -20,30 +20,6 @@ Changes in 'rsem/preparereference/main.nf':
      // WARN: RSEM 1.3.3 reports 1.3.1. Please update this string when bumping container versions.
      tuple val("${task.process}"), val('rsem'), val('1.3.3'), topic: versions, emit: versions_rsem
      tuple val("${task.process}"), val('star'), eval('STAR --version | sed -e "s/STAR_//g"'), topic: versions, emit: versions_star
-@@ -32,6 +31,7 @@
-         args_list.removeIf { arg -> arg.contains('--star') }
-         def memory = task.memory ? "--limitGenomeGenerateRAM ${task.memory.toBytes() - 100000000}" : ''
-         """
-+        mkdir rsem
-         STAR \\
-             --runMode genomeGenerate \\
-             --genomeDir rsem/ \\
-@@ -52,6 +52,7 @@
-         """
-     } else {
-         """
-+        mkdir rsem
-         rsem-prepare-reference \\
-             --gtf $gtf \\
-             --num-threads $task.cpus \\
-@@ -65,6 +66,7 @@
- 
-     stub:
-     """
-+    mkdir rsem
-     touch genome.transcripts.fa
-     """
- }
 
 'modules/nf-core/rsem/preparereference/tests/main.nf.test' was removed
 'modules/nf-core/rsem/preparereference/tests/main.nf.test.snap' was removed
