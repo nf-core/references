@@ -1,7 +1,7 @@
 {
     "-profile test --tools_bundle methylseq": {
         "content": [
-            9,
+            10,
             {
                 "BISMARK_BOWTIE2_COMBINED_INDEX": {
                     "bismark": "3.6.0"
@@ -14,6 +14,9 @@
                 },
                 "BWAMEM3METH_INDEX": {
                     "bwamem3": "0.18.0"
+                },
+                "BWAMETH_INDEX": {
+                    "bwameth": "0.2.10"
                 },
                 "SAMTOOLS_FAIDX": {
                     "samtools": "1.24"
@@ -96,6 +99,14 @@
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BismarkCombinedIndex/3.6.0/Hisat2/Bisulfite_Genome/GA_conversion/BS_GA.7.ht2",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BismarkCombinedIndex/3.6.0/Hisat2/Bisulfite_Genome/GA_conversion/BS_GA.8.ht2",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BismarkCombinedIndex/3.6.0/Hisat2/GRCh38_chr21.fa",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10/GRCh38_chr21.fa.bwameth.c2t",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10/GRCh38_chr21.fa.bwameth.c2t.amb",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10/GRCh38_chr21.fa.bwameth.c2t.ann",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10/GRCh38_chr21.fa.bwameth.c2t.bwt",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10/GRCh38_chr21.fa.bwameth.c2t.pac",
+                "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BwamethIndex/0.2.10/GRCh38_chr21.fa.bwameth.c2t.sa",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/WholeGenomeFasta",
                 "Homo_sapiens/nf-core/GRCh38_chr21/Sequence/WholeGenomeFasta/GRCh38_chr21.fa.fai",
                 "multiqc",
@@ -168,11 +179,17 @@
                 "BS_GA.7.ht2:md5,9013eccd91ad614d7893c739275a394f",
                 "BS_GA.8.ht2:md5,33cdeccccebe80329f1fdbee7f5874cb",
                 "GRCh38_chr21.fa:md5,c675070fcf168d7b64cfadc30b5d7b4d",
+                "GRCh38_chr21.fa.bwameth.c2t:md5,f14501021217e94271a5c03f3027b7fd",
+                "GRCh38_chr21.fa.bwameth.c2t.amb:md5,902e7918dacfa083ccc73742e8616c4e",
+                "GRCh38_chr21.fa.bwameth.c2t.ann:md5,55b0b7fd770e73d618c509201be3a453",
+                "GRCh38_chr21.fa.bwameth.c2t.bwt:md5,bcee8595d3f5bf4193e08d79f788d7fc",
+                "GRCh38_chr21.fa.bwameth.c2t.pac:md5,d3ed737c4c2882669b5cefda41bf39fc",
+                "GRCh38_chr21.fa.bwameth.c2t.sa:md5,14c2662a06a6fbc5a44ff1c0ef7a9569",
                 "GRCh38_chr21.fa.fai:md5,6ea51e1c1231da5e49212ea9f493d703",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-08T17:53:45.791195259",
+        "timestamp": "2026-12-09T12:28:40.753808915",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

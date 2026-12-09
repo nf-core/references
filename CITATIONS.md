@@ -34,6 +34,10 @@
 
 - [bwa-mem3](https://github.com/fg-labs/bwa-mem3)
 
+- [bwa-meth](https://arxiv.org/abs/1401.1129)
+
+  > Pedersen BS, Eyring K, De S, Yang IV, Schwartz DA. Fast and accurate alignment of long bisulfite-seq reads. arXiv:1401.1129 (2014).
+
 - [DragMap](https://github.com/Illumina/DRAGMAP)
 
 - [EnsemblVEP](https://pubmed.ncbi.nlm.nih.gov/27268795/)

@@ -69,10 +69,11 @@ For RNASEQ pipelines (ie [nf-core/rnaseq](https://nf-co.re/rnaseq) or [nf-core/r
 
 ## METHYLSEQ
 
-For [nf-core/methylseq](https://nf-co.re/methylseq) with `--aligner bismark`, `--aligner bismark_hisat`, `--aligner bwamem3` (or `--aligner bwamem` for TAPS), needing only a fasta file, it will be able to build the following references:
+For [nf-core/methylseq](https://nf-co.re/methylseq) with `--aligner bismark`, `--aligner bismark_hisat`, `--aligner bwameth`, `--aligner bwamem3` (or `--aligner bwamem` for TAPS), needing only a fasta file, it will be able to build the following references:
 
 - [Bismark](https://pubmed.ncbi.nlm.nih.gov/21493656/) combined index, with [Bowtie2](https://www.nature.com/articles/nmeth.1923) or [HISAT2](https://pubmed.ncbi.nlm.nih.gov/31375807/)
 - [BWA-MEM](https://arxiv.org/abs/1303.3997v2) index
+- [bwa-meth](https://arxiv.org/abs/1401.1129) index
 - [bwa-mem3](https://github.com/fg-labs/bwa-mem3) methylation (`--meth`) index
 - Fasta fai (with [SAMtools](https://pubmed.ncbi.nlm.nih.gov/19505943/))
 

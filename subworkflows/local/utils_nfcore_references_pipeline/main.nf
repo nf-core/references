@@ -248,6 +248,7 @@ def defineToolsList(input_tools_bundle, input_tools, input_skip) {
             'bismark_hisat2_combined',
             'bwamem1',
             'bwamem3meth',
+            'bwameth',
             'faidx',
         ],
         'rnaseq': [

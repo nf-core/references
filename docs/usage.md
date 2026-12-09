@@ -18,14 +18,16 @@ Select a predefined bundle of tools. Available bundles:
 
 | Bundle      | Tools                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `methylseq` | bismark_bowtie2_combined, bismark_hisat2_combined, bwamem1, bwamem3meth, faidx                                                       |
+| `methylseq` | bismark_bowtie2_combined, bismark_hisat2_combined, bwamem1, bwamem3meth, bwameth, faidx                                              |
 | `rnaseq`    | bowtie1, bowtie2, faidx, gffread, hisat2, hisat2_extractsplicesites, kallisto, rsem, rsem_make_transcript_fasta, salmon, sizes, star |
 | `sarek`     | bwamem1, bwamem2, createsequencedictionary, dragmap, faidx, intervals, msisensorpro, snapaligner, tabix                              |
 | `null`      | None. No tool indices will be built. Useful when you only need the genome and annotation files without building any indices.         |
 
-The `methylseq` bundle covers nf-core/methylseq with `--aligner bismark`, `--aligner bismark_hisat`, `--aligner bwamem3` (and `--aligner bwamem` for TAPS): it doesn't build bwa-meth indexes.
+The `methylseq` bundle covers nf-core/methylseq with `--aligner bismark`, `--aligner bismark_hisat`, `--aligner bwameth`, `--aligner bwamem3` (and `--aligner bwamem` for TAPS).
 
 Pass its `bismark_bowtie2_combined_index` (Bowtie 2) or `bismark_hisat2_combined_index` (HISAT2) to methylseq's `--bismark_index`: each is a full Bismark genome folder (FASTA, C→T and G→A indexes, and the combined index from `--combined_genome`). From methylseq 5.0.0, Bismark aligns with the combined index by default.
+
+Pass its `bwameth_index` to methylseq's `--bwameth_index`, with the FASTA it was built from as `--fasta`: bwa-meth finds the index files by the FASTA file name. It is built with `bwameth.py index` (bwa-mem), not `--use_mem2`.
 
 Pass its `bwamem3meth_index` to methylseq's `--bwamem3_index`. The bwa-mem3 methylation (`--meth`) index can't be used for plain alignment, as it has no `.bwt.2bit.64`. For plain bwa-mem3 alignment, use the `bwamem2` index: bwa-mem3 reads it as is.
 
