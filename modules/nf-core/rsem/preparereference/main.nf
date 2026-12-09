@@ -11,7 +11,7 @@ process RSEM_PREPAREREFERENCE {
         'community.wave.seqera.io/library/rsem_star:5acb4e8c03239c32' }"
 
     input:
-    tuple val(meta), path(fasta, stageAs: "rsem/*"), path(gtf)
+    tuple val(meta), path(fasta), path(gtf)
 
     output:
     tuple val(meta), path("rsem"), emit: index
@@ -31,6 +31,7 @@ process RSEM_PREPAREREFERENCE {
         args_list.removeIf { arg -> arg.contains('--star') }
         def memory = task.memory ? "--limitGenomeGenerateRAM ${task.memory.toBytes() - 100000000}" : ''
         """
+        mkdir rsem
         STAR \\
             --runMode genomeGenerate \\
             --genomeDir rsem/ \\
@@ -51,6 +52,7 @@ process RSEM_PREPAREREFERENCE {
         """
     } else {
         """
+        mkdir rsem
         rsem-prepare-reference \\
             --gtf $gtf \\
             --num-threads $task.cpus \\
@@ -64,6 +66,7 @@ process RSEM_PREPAREREFERENCE {
 
     stub:
     """
+    mkdir rsem
     touch genome.transcripts.fa
     """
 }
