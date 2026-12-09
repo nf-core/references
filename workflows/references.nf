@@ -37,6 +37,7 @@ workflow REFERENCES {
     bwamem1_index                  = ch_prepare_genome.bwamem1_index
     bwamem2_index                  = ch_prepare_genome.bwamem2_index
     bwamem3meth_index              = ch_prepare_genome.bwamem3meth_index
+    bwameth_index                  = ch_prepare_genome.bwameth_index
     dragmap_hashmap                = ch_prepare_genome.dragmap_hashmap
     fasta
     fasta_dict                     = ch_prepare_genome.fasta_dict

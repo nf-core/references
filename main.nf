@@ -151,6 +151,7 @@ workflow NFCORE_REFERENCES {
     bwamem1_index                  = ch_references.bwamem1_index
     bwamem2_index                  = ch_references.bwamem2_index
     bwamem3meth_index              = ch_references.bwamem3meth_index
+    bwameth_index                  = ch_references.bwameth_index
     chr_dir                        = ch_archive_extract.extracted.filter { meta, _ref -> meta.reference == 'chr_dir' }
     dragmap_hashmap                = ch_references.dragmap_hashmap
     fasta                          = extracted_fasta.mix(concatenated_fasta, ch_ncbidatasetscli_datasets.fna.map { meta, file -> [meta + record(reference: 'fasta', file: 'fasta'), file] })
@@ -375,6 +376,7 @@ workflow {
     bwamem1_index                  = ch_nfcore_references.bwamem1_index.combine(toolVersion('BWAMEM1_INDEX', 'bwa'))
     bwamem2_index                  = ch_nfcore_references.bwamem2_index.combine(toolVersion('BWAMEM2_INDEX', 'bwamem2'))
     bwamem3meth_index              = ch_nfcore_references.bwamem3meth_index.combine(toolVersion('BWAMEM3METH_INDEX', 'bwamem3'))
+    bwameth_index                  = ch_nfcore_references.bwameth_index.combine(toolVersion('BWAMETH_INDEX', 'bwameth'))
     chr_dir                        = ch_nfcore_references.chr_dir
     dragmap_hashmap                = ch_nfcore_references.dragmap_hashmap.combine(toolVersion('DRAGMAP_HASHTABLE', 'dragmap'))
     fasta                          = ch_nfcore_references.fasta
@@ -456,6 +458,11 @@ output {
     bwamem3meth_index {
         path { meta, file, version ->
             file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BWAmem3MethIndex/${version}"
+        }
+    }
+    bwameth_index {
+        path { meta, file, version ->
+            file >> "${meta.species}/${meta.reference_source}/${meta.genome}/Sequence/BwamethIndex/${version}"
         }
     }
     chr_dir {
