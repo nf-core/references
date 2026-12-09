@@ -19,7 +19,7 @@ process BWAMEM2_INDEX {
 
     output:
     tuple val(meta), path("${outdir}"), emit: index
-    // bwa-mem2 2.3 still prints 2.2.1 as its version
+    // WARN: bwa-mem2 2.3 reports 2.2.1. Please update this string when bumping container versions.
     tuple val("${task.process}"), val('bwamem2'), val('2.3'), emit: versions_bwamem2, topic: versions
 
     when:

@@ -4,7 +4,7 @@ Changes in component 'nf-core/rsem/preparereference'
 Changes in 'rsem/preparereference/main.nf':
 --- modules/nf-core/rsem/preparereference/main.nf
 +++ modules/nf-core/rsem/preparereference/main.nf
-@@ -11,13 +11,13 @@
+@@ -11,12 +11,11 @@
          'community.wave.seqera.io/library/rsem_star:5acb4e8c03239c32' }"
  
      input:
@@ -15,14 +15,11 @@ Changes in 'rsem/preparereference/main.nf':
      output:
 -    path "rsem"           , emit: index
 -    path "*transcripts.fa", emit: transcript_fasta
--    tuple val("${task.process}"), val('rsem'), eval('rsem-calculate-expression --version | sed -e "s/Current version: RSEM v//g"'), topic: versions, emit: versions_rsem
 +    tuple val(meta), path("rsem"), emit: index
 +    tuple val(meta), path("*transcripts.fa"), emit: transcript_fasta
-+    // RSEM 1.3.3 still prints 1.3.1 as its version
-+    tuple val("${task.process}"), val('rsem'), val('1.3.3'), topic: versions, emit: versions_rsem
+     // WARN: RSEM 1.3.3 reports 1.3.1. Please update this string when bumping container versions.
+     tuple val("${task.process}"), val('rsem'), val('1.3.3'), topic: versions, emit: versions_rsem
      tuple val("${task.process}"), val('star'), eval('STAR --version | sed -e "s/STAR_//g"'), topic: versions, emit: versions_star
- 
-     when:
 
 'modules/nf-core/rsem/preparereference/tests/main.nf.test' was removed
 'modules/nf-core/rsem/preparereference/tests/main.nf.test.snap' was removed

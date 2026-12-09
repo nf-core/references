@@ -27,9 +27,8 @@
                     },
                     "bwamem2/index": {
                         "branch": "master",
-                        "git_sha": "baaeefb43222b8e9b253330d70d95dce2885b40a",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/bwamem2/index/bwamem2-index.diff"
+                        "git_sha": "7d3341b9b2090744bde2c498ba49768f5e3c50cd",
+                        "installed_by": ["modules"]
                     },
                     "bwamem3/index": {
                         "branch": "master",
@@ -98,7 +97,7 @@
                     },
                     "rsem/preparereference": {
                         "branch": "master",
-                        "git_sha": "6fea5536ee814e30fc594c437f46c45ea33afb4d",
+                        "git_sha": "78e08c41c571114f6b6e57df666cf89b0eea9e42",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/rsem/preparereference/rsem-preparereference.diff"
                     },
