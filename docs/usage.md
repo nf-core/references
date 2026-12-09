@@ -63,6 +63,16 @@ Remove specific tools from the final selection (overrides bundles and `--tools`)
 --tools_bundle rnaseq --skip_tools hisat2,kallisto
 ```
 
+### `--skip_published`
+
+Do not build an index that is already published in `--outdir`, whatever its version.
+It covers the versioned indexes (aligners, pseudo-aligners and the `msisensorpro` list); the FASTA index, sequence dictionary, intervals and transcript FASTA are still built.
+
+```bash
+# Build only the RNA-seq indexes missing from the output directory
+--tools_bundle rnaseq --outdir s3://nf-core-references/genomes --skip_published
+```
+
 ## HISAT2 index options
 
 ### `--hisat2_skip_splice_sites`
