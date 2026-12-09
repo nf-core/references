@@ -13,7 +13,8 @@
                 "Homo_sapiens/nf-core/GRCh38_chr22",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Annotation",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro/GRCh38_chr22.msisensor_scan.list",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro/1.3.0",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro/1.3.0/GRCh38_chr22.msisensor_scan.list",
                 "multiqc",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/llms-full.txt",
@@ -32,10 +33,10 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-06-10T13:41:46.340129922",
+        "timestamp": "2026-12-08T17:59:29.794831719",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.10.0"
         }
     },
     "-profile test --tools_bundle sarek --skip_tools snapaligner --input references-datasheets/latest/genomes_source/Homo_sapiens/GATK/GRCh38_chr22.yml": {
@@ -49,7 +50,7 @@
                     "bwa": "0.7.19-r1273"
                 },
                 "BWAMEM2_INDEX": {
-                    "bwamem2": "2.2.1"
+                    "bwamem2": "2.3"
                 },
                 "DRAGMAP_HASHTABLE": {
                     "dragmap": "1.2.1"
@@ -78,22 +79,23 @@
                 "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/intervals",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/intervals/GRCh38_chr22.bed",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro/GRCh38_chr22.msisensor_scan.list",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro/1.3.0",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Annotation/msisensorpro/1.3.0/GRCh38_chr22.msisensor_scan.list",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.18",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.18/genome.amb",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.18/genome.ann",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.18/genome.bwt",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.18/genome.pac",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.18/genome.sa",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.amb",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.ann",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.bwt",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.pac",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAIndex/0.7.19/genome.sa",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.0123",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.amb",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.ann",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.bwt.2bit.64",
-                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.2.1/genome.fasta.pac",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.0123",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.amb",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.ann",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.bwt.2bit.64",
+                "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/BWAmem2Index/2.3/genome.fasta.pac",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/WholeGenomeFasta",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/WholeGenomeFasta/genome.dict",
                 "Homo_sapiens/nf-core/GRCh38_chr22/Sequence/WholeGenomeFasta/genome.fasta.fai",
@@ -143,7 +145,7 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-04T17:09:45.251759761",
+        "timestamp": "2026-12-08T17:59:09.096223512",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"

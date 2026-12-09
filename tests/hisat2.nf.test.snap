@@ -72,8 +72,9 @@
                 "Escherichia_coli/NCBI/K12_MG1655",
                 "Escherichia_coli/NCBI/K12_MG1655/Annotation",
                 "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes",
-                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/K12_MG1655.gtf",
-                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/genomic.gff",
+                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/GCF_000005845.2",
+                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/GCF_000005845.2/K12_MG1655.gtf",
+                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/GCF_000005845.2/genomic.gff",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence/WholeGenomeFasta",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence/WholeGenomeFasta/GCF_000005845.2_ASM584v2_genomic.fna",
@@ -97,7 +98,7 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f"
             ]
         ],
-        "timestamp": "2026-12-04T17:32:00.990641511",
+        "timestamp": "2026-12-08T17:50:27.709390453",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
@@ -112,11 +113,13 @@
                 "Escherichia_coli/NCBI/K12_MG1655",
                 "Escherichia_coli/NCBI/K12_MG1655/Annotation",
                 "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes",
-                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/K12_MG1655.gtf",
-                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/genomic.gff",
+                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/GCF_000005845.2",
+                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/GCF_000005845.2/K12_MG1655.gtf",
+                "Escherichia_coli/NCBI/K12_MG1655/Annotation/Genes/GCF_000005845.2/genomic.gff",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence/SpliceSites",
-                "Escherichia_coli/NCBI/K12_MG1655/Sequence/SpliceSites/K12_MG1655.splice_sites.txt",
+                "Escherichia_coli/NCBI/K12_MG1655/Sequence/SpliceSites/GCF_000005845.2",
+                "Escherichia_coli/NCBI/K12_MG1655/Sequence/SpliceSites/GCF_000005845.2/K12_MG1655.splice_sites.txt",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence/WholeGenomeFasta",
                 "Escherichia_coli/NCBI/K12_MG1655/Sequence/WholeGenomeFasta/GCF_000005845.2_ASM584v2_genomic.fna",
                 "pipeline_info"
@@ -128,10 +131,10 @@
                 "GCF_000005845.2_ASM584v2_genomic.fna:md5,92c997bcd88e983ffdb21b2712ed3736"
             ]
         ],
-        "timestamp": "2026-09-22T16:49:19.341152538",
+        "timestamp": "2026-12-08T17:50:47.316206979",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.10.0"
         }
     },
     "-profile test --tools hisat2,hisat2_extractsplicesites": {
