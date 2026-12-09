@@ -102,7 +102,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#182](https://github.com/nf-core/references/pull/182) - Report bwa-mem2 2.3 and RSEM 1.3.3 versions
 - [#182](https://github.com/nf-core/references/pull/182) - Record Bismark index paths as strings in lineage
 - [#183](https://github.com/nf-core/references/pull/183) - Accept HISAT2 index folders and add `snapaligner_index` to the datasheet schema
-- [#183](https://github.com/nf-core/references/pull/183) - Stop publishing the input FASTA inside the RSEM index, which Fusion published as a link on S3
+- [#183](https://github.com/nf-core/references/pull/183) - Stop publishing the input FASTA inside the RSEM index
 
 ### Dependencies
 
