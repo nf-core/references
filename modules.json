@@ -102,7 +102,7 @@
                     },
                     "rsem/preparereference": {
                         "branch": "master",
-                        "git_sha": "78e08c41c571114f6b6e57df666cf89b0eea9e42",
+                        "git_sha": "748a43190e606b669d26051535e7c1c31b86123d",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/rsem/preparereference/rsem-preparereference.diff"
                     },

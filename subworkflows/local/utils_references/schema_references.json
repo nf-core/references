@@ -196,9 +196,9 @@
             "hisat2_index": {
                 "meta": ["hisat2_index"],
                 "type": "string",
-                "pattern": "^\\S+\\.ht2$",
+                "pattern": "^\\S+(\\.tar\\.gz)?$",
                 "exists": true,
-                "errorMessage": "HISAT2 index must be an existing file ending in '.ht2' that does not contain spaces"
+                "errorMessage": "HISAT2 index must be an existing directory or an existing file ending in '.tar.gz' and cannot contain spaces"
             },
             "intervals_bed": {
                 "meta": ["intervals_bed"],
@@ -255,6 +255,13 @@
                 "type": "string",
                 "pattern": "^\\S+(\\.tar\\.gz)?$",
                 "errorMessage": "Salmon index must be an existing directory or an existing file ending in '.tar.gz' and cannot contain spaces"
+            },
+            "snapaligner_index": {
+                "meta": ["snapaligner_index"],
+                "type": "string",
+                "pattern": "^\\S+(\\.tar\\.gz)?$",
+                "exists": true,
+                "errorMessage": "SNAP index must be an existing directory or an existing file ending in '.tar.gz' and cannot contain spaces"
             },
             "splice_sites": {
                 "meta": ["splice_sites"],
