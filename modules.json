@@ -35,6 +35,11 @@
                         "git_sha": "eaaf8f5b5ba8109409de9d5a8240f58a6002bd41",
                         "installed_by": ["modules"]
                     },
+                    "bwameth/index": {
+                        "branch": "master",
+                        "git_sha": "47eb51529f3a6eabb7da7cd2d22b327e67066eee",
+                        "installed_by": ["modules"]
+                    },
                     "dragmap/hashtable": {
                         "branch": "master",
                         "git_sha": "a98c3221c21b131a7d3ed1f105c7a636ac6057bc",
