@@ -85,6 +85,12 @@
                     "fa_icon": "fas fa-toolbox",
                     "default": false
                 },
+                "skip_published": {
+                    "type": "boolean",
+                    "description": "Do not build an index already published in the output directory, whatever its version.",
+                    "fa_icon": "fas fa-forward",
+                    "default": false
+                },
                 "star_sjdbOverhang": {
                     "type": "integer",
                     "description": "Length of donor and acceptor splice site anchors for the STAR splice junction database; typically 1 bp less than read length.",

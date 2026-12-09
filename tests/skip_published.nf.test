@@ -1,0 +1,42 @@
+nextflow_pipeline {
+
+    name "Skip indexes already published"
+    script "../main.nf"
+    tag "pipeline"
+
+    test("-profile test --tools bwamem1,faidx --skip_published") {
+
+        options "-output-dir ${outputDir}"
+
+        when {
+            // An older bwa index already published, any version counts
+            def published = new File("${outputDir}/Homo_sapiens/nf-core/GRCh38_chr21/Sequence/BWAIndex/0.7.0")
+            published.mkdirs()
+            new File(published, 'genome.bwt').text = ''
+
+            params {
+                outdir         = "${outputDir}"
+                tools          = 'bwamem1,faidx'
+                tools_bundle   = null
+                skip_tools     = null
+                skip_published = true
+            }
+        }
+
+        then {
+            // stable_path: All files + folders in ${params.outdir}/ with a stable path (including file name)
+            def stable_path = getAllFilesFromPath(params.outdir, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            assert workflow.success
+            assertAll(
+                { assert !workflow.trace.tasks().any { task -> task.name.contains('BWAMEM1_INDEX') } },
+                { assert workflow.trace.tasks().any { task -> task.name.contains('SAMTOOLS_FAIDX') } },
+                { assert snapshot(
+                    // Number of successful tasks
+                    workflow.trace.succeeded().size(),
+                    // All stable path name, with a relative path
+                    stable_path
+                ).match() }
+            )
+        }
+    }
+}

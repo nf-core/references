@@ -2,6 +2,7 @@ workflow DATASHEET_TO_CHANNEL {
     take:
     datasheet // channel: [meta, fasta]
     tools // List: Can contain any combination of tools of the list of available tools, or just no_tools
+    published_dir // String: Output directory whose already published indexes are not built again, null to build them all
 
     main:
     // All the files and meta data are contained in the meta map (except for fasta)
@@ -37,26 +38,26 @@ workflow DATASHEET_TO_CHANNEL {
     fasta_entries = datasheet
         .filter { meta, _readme -> meta.fasta }
         .map { meta, _readme ->
-            def meta_extra = record(run_bismark_bowtie2_combined: meta.bismark_bowtie2_combined_index ? false : true)
-            meta_extra += record(run_bismark_hisat2_combined: meta.bismark_hisat2_combined_index ? false : true)
-            meta_extra += record(run_bowtie1: meta.bowtie1_index ? false : true)
-            meta_extra += record(run_bowtie2: meta.bowtie2_index ? false : true)
-            meta_extra += record(run_bwamem1: meta.bwamem1_index ? false : true)
-            meta_extra += record(run_bwamem2: meta.bwamem2_index ? false : true)
-            meta_extra += record(run_bwamem3meth: meta.bwamem3meth_index ? false : true)
-            meta_extra += record(run_bwameth: meta.bwameth_index ? false : true)
+            def meta_extra = record(run_bismark_bowtie2_combined: meta.bismark_bowtie2_combined_index || isPublished(published_dir, meta, 'Sequence/BismarkCombinedIndex/*/Bowtie2/') ? false : true)
+            meta_extra += record(run_bismark_hisat2_combined: meta.bismark_hisat2_combined_index || isPublished(published_dir, meta, 'Sequence/BismarkCombinedIndex/*/Hisat2/') ? false : true)
+            meta_extra += record(run_bowtie1: meta.bowtie1_index || isPublished(published_dir, meta, 'Sequence/BowtieIndex/') ? false : true)
+            meta_extra += record(run_bowtie2: meta.bowtie2_index || isPublished(published_dir, meta, 'Sequence/Bowtie2Index/') ? false : true)
+            meta_extra += record(run_bwamem1: meta.bwamem1_index || isPublished(published_dir, meta, 'Sequence/BWAIndex/') ? false : true)
+            meta_extra += record(run_bwamem2: meta.bwamem2_index || isPublished(published_dir, meta, 'Sequence/BWAmem2Index/') ? false : true)
+            meta_extra += record(run_bwamem3meth: meta.bwamem3meth_index || isPublished(published_dir, meta, 'Sequence/BWAmem3MethIndex/') ? false : true)
+            meta_extra += record(run_bwameth: meta.bwameth_index || isPublished(published_dir, meta, 'Sequence/BwamethIndex/') ? false : true)
             meta_extra += record(run_createsequencedictionary: meta.fasta_dict ? false : true)
-            meta_extra += record(run_dragmap: meta.dragmap_hashtable ? false : true)
+            meta_extra += record(run_dragmap: meta.dragmap_hashtable || isPublished(published_dir, meta, 'Sequence/dragmap/') ? false : true)
             meta_extra += record(run_faidx: meta.fasta_fai && (meta.fasta_sizes || !('sizes' in tools)) ? false : true)
-            meta_extra += record(run_hisat2: meta.hisat2_index ? false : true)
+            meta_extra += record(run_hisat2: meta.hisat2_index || isPublished(published_dir, meta, "Sequence/Hisat2Index/${annotationDir(meta)}") ? false : true)
             meta_extra += record(run_intervals: meta.intervals_bed ? false : true)
-            meta_extra += record(run_kallisto: meta.kallisto_index ? false : true)
-            meta_extra += record(run_msisensorpro: meta.msisensorpro_list ? false : true)
-            meta_extra += record(run_rsem: meta.rsem_index ? false : true)
+            meta_extra += record(run_kallisto: meta.kallisto_index || isPublished(published_dir, meta, "Sequence/KallistoIndex/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_msisensorpro: meta.msisensorpro_list || isPublished(published_dir, meta, 'Annotation/msisensorpro/') ? false : true)
+            meta_extra += record(run_rsem: meta.rsem_index || isPublished(published_dir, meta, "Sequence/RSEMIndex/${annotationDir(meta)}") ? false : true)
             meta_extra += record(run_rsem_make_transcript_fasta: meta.transcript_fasta ? false : true)
-            meta_extra += record(run_salmon: meta.salmon_index ? false : true)
-            meta_extra += record(run_star: meta.star_index ? false : true)
-            meta_extra += record(run_snapaligner: meta.snapaligner_index ? false : true)
+            meta_extra += record(run_salmon: meta.salmon_index || isPublished(published_dir, meta, "Sequence/SalmonIndex/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_star: meta.star_index || isPublished(published_dir, meta, "Sequence/STARIndex/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_snapaligner: meta.snapaligner_index || isPublished(published_dir, meta, 'Sequence/snap/') ? false : true)
             // Add species-specific STAR parameters if present
             if (meta.star_sjdbOverhang) {
                 meta_extra += record(star_sjdbOverhang: meta.star_sjdbOverhang)
@@ -113,11 +114,11 @@ workflow DATASHEET_TO_CHANNEL {
     transcript_fasta = datasheet
         .filter { meta, _readme -> meta.transcript_fasta }
         .map { meta, _readme ->
-            def meta_extra = record(run_hisat2: meta.hisat2_index ? false : true)
-            meta_extra += record(run_kallisto: meta.kallisto_index ? false : true)
-            meta_extra += record(run_rsem: meta.rsem_index ? false : true)
-            meta_extra += record(run_salmon: meta.salmon_index ? false : true)
-            meta_extra += record(run_star: meta.star_index ? false : true)
+            def meta_extra = record(run_hisat2: meta.hisat2_index || isPublished(published_dir, meta, "Sequence/Hisat2Index/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_kallisto: meta.kallisto_index || isPublished(published_dir, meta, "Sequence/KallistoIndex/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_rsem: meta.rsem_index || isPublished(published_dir, meta, "Sequence/RSEMIndex/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_salmon: meta.salmon_index || isPublished(published_dir, meta, "Sequence/SalmonIndex/${annotationDir(meta)}") ? false : true)
+            meta_extra += record(run_star: meta.star_index || isPublished(published_dir, meta, "Sequence/STARIndex/${annotationDir(meta)}") ? false : true)
             [reduceMeta(meta) + meta_extra, file(meta.transcript_fasta, checkIfExists: true)]
         }
 
@@ -179,6 +180,16 @@ def reduceMeta(meta_) {
         annotation_version: meta_.annotation_version,
         species: meta_.species,
     )
+}
+
+// Whether any version of an index is already published in published_dir, under dir of this genome
+def isPublished(published_dir, meta, dir) {
+    return published_dir && files("${published_dir}/${meta.species}/${meta.reference_source}/${meta.genome}/${dir}**")
+}
+
+// Annotation version folder of a published path, empty when the annotation version is unknown
+def annotationDir(meta) {
+    return meta.annotation_version == 'unknown' ? '' : "${meta.annotation_version}/"
 }
 
 // Build a [meta, vcf] channel for one VCF type
