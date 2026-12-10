@@ -290,7 +290,7 @@ params {
 workflow {
 
     main:
-    def tools = defineToolsList(params.tools_bundle?.toLowerCase(), params.tools?.toLowerCase(), params.skip_tools?.toLowerCase())
+    def tools = defineToolsList(params.tools_bundle, params.tools, params.skip_tools)
 
     // SUBWORKFLOW: Run initialisation tasks
     ch_pipeline_initialisation = PIPELINE_INITIALISATION(
