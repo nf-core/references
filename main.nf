@@ -20,6 +20,7 @@ include { NCBIDATASETSCLI_DATASETS } from './modules/local/ncbidatasetscli/datas
 include { WRITE_FILE               } from './modules/local/writefile'
 include { CONCATENATE_FASTA        } from './subworkflows/local/concatenate_fasta'
 include { DATASHEET_TO_CHANNEL     } from './subworkflows/local/datasheet_to_channel'
+include { annotationDir            } from './subworkflows/local/datasheet_to_channel'
 include { defineToolsList          } from './subworkflows/local/utils_nfcore_references_pipeline'
 include { PIPELINE_COMPLETION      } from './subworkflows/local/utils_nfcore_references_pipeline'
 include { PIPELINE_INITIALISATION  } from './subworkflows/local/utils_nfcore_references_pipeline'
@@ -42,10 +43,11 @@ workflow NFCORE_REFERENCES {
     take:
     references
     tools // list of tools to use to build references
+    published_dir // output directory whose already published indexes are not built again, null to build them all
 
     main:
 
-    ch_datasheet = DATASHEET_TO_CHANNEL(references, tools)
+    ch_datasheet = DATASHEET_TO_CHANNEL(references, tools, published_dir)
 
     // References that need to be extracted
     // (VCFs are not extracted)
@@ -208,6 +210,12 @@ params {
     // Make --make-unique flag for kallisto index
     kallisto_make_unique: Boolean = false
 
+    // Do not build an index already published in the output directory, whatever its version.
+    skip_published: Boolean = false
+
+    // Overwrite files already published in the output directory, except MultiQC and pipeline_info which are always overwritten.
+    overwrite_published: Boolean = true
+
     // Memory threshold for HISAT2 index building. When available process memory meets or exceeds this value, splice sites and exons are used to build a splice-aware index.
     hisat2_build_memory: String = '200.GB'
 
@@ -307,7 +315,7 @@ workflow {
     )
 
     // WORKFLOW: Run main workflow
-    ch_nfcore_references = NFCORE_REFERENCES(ch_pipeline_initialisation.references, tools)
+    ch_nfcore_references = NFCORE_REFERENCES(ch_pipeline_initialisation.references, tools, params.skip_published ? params.outdir : null)
 
     // VERSIONS
     collated_versions = softwareVersionsToYAML(channel.topic('versions'))
@@ -401,9 +409,11 @@ workflow {
 output {
     multiqc {
         path "multiqc"
+        overwrite 'standard'
     }
     versions {
         path "pipeline_info"
+        overwrite 'standard'
     }
     ascat_alleles {
         path { meta, file ->
@@ -608,11 +618,6 @@ def toolVersion(process, tool) {
         .filter { name, tool_, _version -> name.tokenize(':')[-1] == process && tool_ == tool }
         .map { _name, _tool, version -> version.tokenize('-')[0] }
         .first()
-}
-
-// Annotation version folder of a published path, empty when the annotation version is unknown
-def annotationDir(meta) {
-    return meta.annotation_version == 'unknown' ? '' : "${meta.annotation_version}/"
 }
 
 // Every file of a Bismark genome folder, with its path in the folder, except the genome_mfa.* intermediates that alignment never reads
