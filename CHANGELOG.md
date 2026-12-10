@@ -81,6 +81,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#176](https://github.com/nf-core/references/pull/176) - Update all modules and drop the `gffread` and `htslib/bgziptabix` patches
 - [#182](https://github.com/nf-core/references/pull/182) - Version published folders with the tool and annotation versions
 - [#187](https://github.com/nf-core/references/pull/187) - `--tools_bundle`, `--tools` and `--skip_tools` are now case-insensitive
+- [#187](https://github.com/nf-core/references/pull/187) - Bump nft-utils to 2.0.1
 
 ### Removed
 
