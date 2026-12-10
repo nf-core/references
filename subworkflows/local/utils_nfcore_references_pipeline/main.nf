@@ -282,6 +282,7 @@ def defineToolsList(input_tools_bundle, input_tools, input_skip) {
     def tools_list = []
     if (input_tools_bundle) {
         input_tools_bundle
+            .toLowerCase()
             .tokenize(',')
             .each { bundle ->
                 if (bundle in bundles) {
@@ -292,11 +293,11 @@ def defineToolsList(input_tools_bundle, input_tools, input_skip) {
 
     // opt-in tools
     if (input_tools) {
-        tools_list += input_tools.tokenize(',')
+        tools_list += input_tools.toLowerCase().tokenize(',')
     }
 
     // opt-out tools
-    def skip_list = input_skip ? input_skip.tokenize(',') : []
+    def skip_list = input_skip ? input_skip.toLowerCase().tokenize(',') : []
 
     tools_list = tools_list.sort().unique() - skip_list
 

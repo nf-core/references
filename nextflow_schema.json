@@ -34,7 +34,7 @@
                     "fa_icon": "fas fa-window-restore",
                     "description": "Select a predefined bundle of tools to build references for.",
                     "help_text": "Available bundles: 'methylseq' (bismark_bowtie2_combined, bismark_hisat2_combined, bwamem1, bwamem3meth, bwameth, faidx), 'rnaseq' (bowtie1, bowtie2, faidx, gffread, hisat2, hisat2_extractsplicesites, kallisto, rsem, rsem_make_transcript_fasta, salmon, sizes, star), 'sarek' (bwamem1, bwamem2, createsequencedictionary, dragmap, faidx, intervals, msisensorpro, snapaligner, tabix), 'null' (no tools). Can be combined with --tools and --skip_tools.",
-                    "pattern": "^((methylseq|null|rnaseq|sarek)?,?)*(?<!,)$",
+                    "pattern": "^(?i:((methylseq|null|rnaseq|sarek)?,?)*)(?<!,)$",
                     "errorMessage": "Tool bundle must be a comma-separated list of bundle names without spaces (e.g. rnaseq or rnaseq,sarek); available: methylseq, rnaseq, sarek, null"
                 },
                 "tools": {
@@ -42,7 +42,7 @@
                     "fa_icon": "fas fa-toolbox",
                     "description": "Specify which tools to build references for.",
                     "help_text": "Multiple tools separated with commas, without spaces (e.g. bwamem1,faidx).",
-                    "pattern": "^((bismark_bowtie2_combined|bismark_hisat2_combined|bowtie1|bowtie2|bwamem1|bwamem2|bwamem3meth|bwameth|createsequencedictionary|dragmap|faidx|gffread|hisat2|hisat2_extractsplicesites|intervals|kallisto|msisensorpro|rsem|rsem_make_transcript_fasta|salmon|sizes|snapaligner|star|tabix)?,?)*(?<!,)$",
+                    "pattern": "^(?i:((bismark_bowtie2_combined|bismark_hisat2_combined|bowtie1|bowtie2|bwamem1|bwamem2|bwamem3meth|bwameth|createsequencedictionary|dragmap|faidx|gffread|hisat2|hisat2_extractsplicesites|intervals|kallisto|msisensorpro|rsem|rsem_make_transcript_fasta|salmon|sizes|snapaligner|star|tabix)?,?)*)(?<!,)$",
                     "errorMessage": "Tools must be a comma-separated list of valid tool names without spaces (e.g. bwamem1,faidx,star,tabix); see --help_full for the full list"
                 },
                 "skip_tools": {
@@ -50,7 +50,7 @@
                     "fa_icon": "fas fa-toolbox",
                     "description": "Specify which tools to skip building references for.",
                     "help_text": "Multiple tools separated with commas, without spaces (e.g. hisat2,kallisto).",
-                    "pattern": "^((bismark_bowtie2_combined|bismark_hisat2_combined|bowtie1|bowtie2|bwamem1|bwamem2|bwamem3meth|bwameth|createsequencedictionary|dragmap|faidx|gffread|hisat2|hisat2_extractsplicesites|intervals|kallisto|msisensorpro|rsem|rsem_make_transcript_fasta|salmon|sizes|snapaligner|star|tabix)?,?)*(?<!,)$",
+                    "pattern": "^(?i:((bismark_bowtie2_combined|bismark_hisat2_combined|bowtie1|bowtie2|bwamem1|bwamem2|bwamem3meth|bwameth|createsequencedictionary|dragmap|faidx|gffread|hisat2|hisat2_extractsplicesites|intervals|kallisto|msisensorpro|rsem|rsem_make_transcript_fasta|salmon|sizes|snapaligner|star|tabix)?,?)*)(?<!,)$",
                     "errorMessage": "Skipped tools must be a comma-separated list of valid tool names without spaces (e.g. hisat2,kallisto); see --help_full for the full list"
                 },
                 "references_base_path": {
