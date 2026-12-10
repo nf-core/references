@@ -11,7 +11,7 @@ nextflow_pipeline {
         when {
             params {
                 outdir       = "${outputDir}"
-                tools        = 'faidx,intervals,sizes'
+                tools        = 'FAIDX,Intervals,sizes'
                 tools_bundle = null
                 skip_tools   = null
             }
